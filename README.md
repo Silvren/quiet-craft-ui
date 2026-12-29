@@ -2,7 +2,7 @@
 
 **An open-source, anti-AI minimalist UI design & physics-motion Agent Skill (`agentskills.io` compatible) for Claude Code, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, and Google Antigravity.**
 
-[English](./README.md) · [简体中文](./README.zh-CN.md) · [SKILL.md](./SKILL.md) · [llms.txt](./llms.txt) · [llms-full.txt](./llms-full.txt) · [Changelog](./CHANGELOG.md)
+[Website](https://silvren.github.io/quiet-craft-ui/) · [English](./README.md) · [简体中文](./README.zh-CN.md) · [SKILL.md](./SKILL.md) · [llms.txt](./llms.txt) · [llms-full.txt](./llms-full.txt) · [Changelog](./CHANGELOG.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2C2C2A.svg)](./LICENSE)
 [![Agent Skills Compatible](https://img.shields.io/badge/Agent_Skills-agentskills.io-181817.svg)](https://agentskills.io)

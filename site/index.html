@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>quiet-craft-ui — Anti-AI Minimalist UI Design &amp; Physics-Motion Agent Skill</title>
+  <meta name="description" content="An open-source Agent Skill (agentskills.io compatible) for Claude Code, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, and Google Antigravity. Moon Diary Dark (#121212), Notion Paper Light (#F9F8F6), GPU-decoupled floating morphing sidebars, 28 anti-AI redlines, and Chinese IME-safe keyboard ergonomics." />
+  <meta name="keywords" content="quiet-craft-ui, agent skill, agentskills, Claude Code skill, Codex UI skill, Cursor UI skill, Antigravity skill, anti-AI UI, minimalist design system, floating morphing sidebar, Moon Diary Dark, Notion Paper Light, spring animation, Chinese IME keyboard shortcuts, llms.txt" />
+  <meta name="author" content="Silvren" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="canonical" href="https://silvren.github.io/quiet-craft-ui/" />
+  <link rel="alternate" type="text/markdown" title="LLMs Index" href="https://silvren.github.io/quiet-craft-ui/llms.txt" />
+  <link rel="alternate" type="text/markdown" title="Full LLM Context Digest" href="https://silvren.github.io/quiet-craft-ui/llms-full.txt" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="quiet-craft-ui — Anti-AI Minimalist UI & Physics-Motion Agent Skill" />
+  <meta property="og:description" content="Eliminate generic AI-generated dashboards. Calibrated dual themes, GPU-decoupled 236px↔60px floating morphing sidebars, brand micro-instruments, Time-Horizon Split studios, and 28 veto-level redlines." />
+  <meta property="og:url" content="https://silvren.github.io/quiet-craft-ui/" />
+  <meta property="og:image" content="https://silvren.github.io/quiet-craft-ui/assets/theme-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="quiet-craft-ui — Anti-AI Minimalist UI Agent Skill" />
+  <meta name="twitter:description" content="Install via npx skills add Silvren/quiet-craft-ui. Works across Claude Code, Codex, Cursor, and Google Antigravity." />
+
+  <!-- GEO Structured Data: SoftwareSourceCode + SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "quiet-craft-ui",
+        "alternateName": "Quiet Craft UI Agent Skill",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Windows, Linux, Web",
+        "softwareVersion": "2.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://silvren.github.io/quiet-craft-ui/",
+        "codeRepository": "https://github.com/Silvren/quiet-craft-ui",
+        "description": "Open-source, anti-AI minimalist UI design, GPU-accelerated physics-motion, and multi-viewport visual QA Agent Skill (agentskills.io compatible) for Claude Code, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, and Google Antigravity.",
+        "author": {
+          "@type": "Person",
+          "name": "Silvren",
+          "url": "https://github.com/Silvren"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does quiet-craft-ui stop AI coding agents from generating generic AI dashboards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "quiet-craft-ui enforces 28 concrete, testable visual and CSS redlines forbidding concentric card-in-tray boxes, bordered KPI walls, accent spam above 5%, multi-row pill walls, and miniature desktop layouts, paired with a mandatory 4-viewport dual-theme screenshot verification pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you build a 120fps floating morphing sidebar without page layout thrashing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Isolate the morphing shell in position: fixed with contain: layout style, shift the main stage with a decoupled CSS padding-left, lock expanded text width for a fixed-width blur curtain dissolve, keep the brand header in a single non-unmounting DOM node, glide footer utility icons via FLIP layout projection, and memoize adjacent heavy SVG heatmaps with guarded ResizeObservers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should an annual 52-week heatmap not be stacked above a large-icon monthly calendar or rotated vertically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stacking a 52-week heatmap above a 5-row 46px expressive calendar slices the monthly grid in half and hides clicked day details below the fold, while rotating a 52-week matrix vertically produces an awkward 7.4:1 strip that breaks left-to-right reading. Splitting by time horizon into above-the-fold Calendar (left full month + right sticky live detail) and Year (5 KPIs + 15px heatmap + 2-column trends) on a consistent 1000px desktop measure keeps both views intact above the fold."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you prevent Chinese/CJK IME shortcut collisions and Chromium native select double arrows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Guard every keydown shortcut with !event.isComposing && event.keyCode !== 229, defer slash search focus with requestAnimationFrame after preventDefault(), and call preventDefault() on Escape inside input[type=search] before clearing and blurring to #main-content. For Chromium select elements, pair -webkit-appearance: none; appearance: none; with select::picker-icon { display: none; } and avoid shorthand background declarations that overwrite custom chevrons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install quiet-craft-ui in Claude Code, Codex, Cursor, or Google Antigravity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run npx skills add Silvren/quiet-craft-ui for universal agentskills.io installation, or git clone https://github.com/Silvren/quiet-craft-ui.git into ~/.gemini/config/skills/quiet-craft-ui (Antigravity), ~/.claude/skills/quiet-craft-ui (Claude Code), or .agents/skills/quiet-craft-ui (workspace shared)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('qcui-site-theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+      --mono: "Cascadia Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Moon Diary Dark */
+      --bg-canvas: #121212;
+      --bg-island: #181817;
+      --bg-card: #1F1F1F;
+      --bg-pill: #1E1E1E;
+      --bg-hover: #212121;
+      --bg-active: #272726;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-card: rgba(255, 255, 255, 0.10);
+      --border-row: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --ink-1: #F0F0F0;
+      --ink-2: #B3B3B3;
+      --ink-3: #8A8A8A;
+      --btn-bg: #F0F0F0;
+      --btn-fg: #121212;
+      --accent: #FEDA7C;
+      --accent-soft: rgba(254, 218, 124, 0.18);
+      --island-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.24);
+      --specular: rgba(255, 255, 255, 0.06);
+    }
+
+    :root[data-theme="light"] {
+      /* Notion Paper Light */
+      --bg-canvas: #F9F8F6;
+      --bg-island: #FDFCFA;
+      --bg-card: #FFFFFF;
+      --bg-pill: #F0EFEC;
+      --bg-hover: #EFECE8;
+      --bg-active: #EFECE7;
+      --border: rgba(44, 44, 42, 0.085);
+      --border-card: rgba(44, 44, 42, 0.105);
+      --border-row: rgba(44, 44, 42, 0.065);
+      --border-hover: rgba(44, 44, 42, 0.20);
+      --ink-1: #2C2C2A;
+      --ink-2: #76736E;
+      --ink-3: #8D8B86;
+      --btn-bg: #2C2C2A;
+      --btn-fg: #FFFFFF;
+      --accent: #C68E2D;
+      --accent-soft: rgba(198, 142, 45, 0.16);
+      --island-shadow: 0 14px 36px -14px rgba(44, 44, 42, 0.12), 0 1px 3px rgba(44, 44, 42, 0.05);
+      --specular: rgba(255, 255, 255, 0.92);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg-canvas); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-1);
+      font-size: 14.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code, pre, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--border-hover);
+      outline-offset: 2px;
+    }
+
+    .page {
+      width: min(860px, calc(100% - 40px));
+      margin-inline: auto;
+      padding: clamp(24px, 4vh, 44px) 0 96px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.025em;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .top-link {
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--ink-2);
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .top-link:hover { background: var(--bg-hover); color: var(--ink-1); }
+
+    .theme-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-2);
+      transition: background-color 0.12s ease, color 0.12s ease, transform 0.18s var(--spring);
+    }
+
+    .theme-btn:hover { background: var(--bg-hover); color: var(--ink-1); }
+    .theme-btn:active { transform: scale(0.93); }
+    .theme-btn svg { transition: transform 0.28s var(--spring); }
+
+    /* Hero */
+    .hero {
+      padding: clamp(36px, 6vh, 60px) 0 36px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.01em;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 4.2vw, 42px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--ink-2);
+    }
+
+    .lead strong { color: var(--ink-1); font-weight: 600; }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.14s var(--spring);
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn.primary { background: var(--btn-bg); color: var(--btn-fg); }
+    .btn.outline { border-color: var(--border-card); color: var(--ink-1); }
+    .btn.outline:hover { background: var(--bg-hover); border-color: var(--border-hover); }
+
+    /* Install Command Bar */
+    .install-box {
+      margin-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .install-tabs {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--bg-pill);
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .install-tab {
+      border: 0;
+      border-radius: 7px;
+      padding: 5px 12px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .install-tab[aria-selected="true"] {
+      background: var(--bg-active);
+      color: var(--ink-1);
+      font-weight: 600;
+    }
+
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px 10px 16px;
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      background: var(--bg-island);
+    }
+
+    .cmd-code {
+      font-size: 13px;
+      color: var(--ink-1);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .copy-btn {
+      flex: none;
+      height: 30px;
+      padding: 0 11px;
+      border: 1px solid var(--border-card);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 550;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .copy-btn:hover { background: var(--bg-hover); color: var(--ink-1); border-color: var(--border-hover); }
+
+    /* Live Interactive Floating Sidebar Demo */
+    .demo-section {
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-meta { font-size: 13px; color: var(--ink-3); }
+
+    .demo-stage {
+      position: relative;
+      display: flex;
+      gap: 24px;
+      min-height: 292px;
+      padding: 16px;
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .demo-rail {
+      position: relative;
+      width: 214px;
+      border-radius: 18px;
+      background: var(--bg-island);
+      box-shadow: var(--island-shadow), inset 0 0 0 1px var(--border-card), inset 0 1px 0 var(--specular);
+      padding: 12px 0 10px;
+      display: flex;
+      flex-direction: column;
+      flex: none;
+      overflow: hidden;
+      transition: width 0.34s var(--spring), border-radius 0.34s var(--spring);
+    }
+
+    .demo-rail.is-collapsed {
+      width: 56px;
+      border-radius: 28px;
+    }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      width: calc(100% - 16px);
+      margin: 0 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-2);
+      white-space: nowrap;
+      text-align: left;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .demo-row:hover { background: var(--bg-hover); color: var(--ink-1); }
+    .demo-row.is-active { background: var(--bg-active); color: var(--ink-1); font-weight: 600; }
+
+    .demo-ic {
+      width: 40px;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .demo-copy {
+      width: 150px;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 10px;
+      font-size: 13px;
+      transition: opacity 0.12s ease 0.03s, filter 0.14s ease 0.03s;
+    }
+
+    .demo-rail.is-collapsed .demo-copy {
+      opacity: 0;
+      filter: blur(4px);
+      transition: opacity 0.08s ease, filter 0.08s ease;
+      pointer-events: none;
+    }
+
+    .demo-rule {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 12px;
+    }
+
+    .demo-orbit {
+      margin-top: auto;
+      height: 44px;
+    }
+
+    .demo-canvas {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 10px;
+      display: grid;
+      align-content: space-between;
+      gap: 16px;
+    }
+
+    .demo-canvas h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-canvas p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .demo-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    .demo-stats dt { font-size: 11.5px; color: var(--ink-3); }
+    .demo-stats dd { margin: 4px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+
+    /* Sections & Tables */
+    section.block {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 18px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-row);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      border-bottom-color: var(--border);
+    }
+
+    td strong { font-weight: 600; color: var(--ink-1); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 28px;
+    }
+
+    .spec-item {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-row);
+      display: grid;
+      gap: 5px;
+      align-content: start;
+    }
+
+    .spec-item strong { font-size: 14.5px; font-weight: 620; }
+    .spec-item p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+    /* FAQ */
+    .faq-list { display: grid; }
+    .faq-list details {
+      border-top: 1px solid var(--border-row);
+      padding: 14px 0;
+    }
+    .faq-list details:last-child { border-bottom: 1px solid var(--border-row); }
+    .faq-list summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list details p {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      max-width: 72ch;
+    }
+
+    .swatch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .swatch i {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border-hover);
+      display: inline-block;
+    }
+
+    footer {
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    footer a:hover { color: var(--ink-1); }
+
+    @media (max-width: 720px) {
+      .demo-stage { flex-direction: column; }
+      .demo-rail, .demo-rail.is-collapsed { width: 100%; border-radius: 14px; }
+      .demo-rail.is-collapsed .demo-copy { opacity: 1; filter: none; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#1D1C1A" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+          <path d="M13.69 8.13 A8.8 8.8 0 1 0 23.87 18.31 A7.2 7.2 0 1 1 13.69 8.13 Z" fill="#FEDA7C" />
+          <path d="M20.7 7.8 Q20.7 11.3 24.2 11.3 Q20.7 11.3 20.7 14.8 Q20.7 11.3 17.2 11.3 Q20.7 11.3 20.7 7.8 Z" fill="#FFF8E3" />
+        </svg>
+        <span>quiet-craft-ui</span>
+      </a>
+      <nav class="top-links" aria-label="Primary links">
+        <a class="top-link" href="./SKILL.md">SKILL.md</a>
+        <a class="top-link" href="./llms.txt">llms.txt</a>
+        <a class="top-link" href="https://github.com/Silvren/quiet-craft-ui/blob/main/README.zh-CN.md">简体中文</a>
+        <a class="top-link" href="https://github.com/Silvren/quiet-craft-ui">GitHub</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark or light theme" title="Toggle theme">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Agent Skill v2.0.0 · agentskills.io &amp; llmstxt.org Ready</span>
+        <h1>Anti-AI minimalist UI design &amp; physics-motion playbook for coding agents.</h1>
+        <p class="lead">
+          <strong>quiet-craft-ui</strong> teaches Claude Code, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, and Google Antigravity how to craft borderless, calm consumer software modeled on <strong>Moon Diary Dark (<code>#121212</code>)</strong>, <strong>Notion Paper Light (<code>#F9F8F6</code>)</strong>, Things 3, Linear, Bear, and Apple native apps — with <strong>28 veto-level redlines</strong>, <strong>GPU-fixed floating morphing sidebars</strong>, and <strong>Chinese IME-safe keyboard ergonomics</strong>.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/Silvren/quiet-craft-ui">View on GitHub</a>
+          <a class="btn outline" href="./llms-full.txt">Read llms-full.txt</a>
+          <a class="btn outline" href="https://github.com/Silvren/quiet-craft-ui/releases/tag/v2.0.0">Release v2.0.0</a>
+        </div>
+
+        <div class="install-box">
+          <div class="install-tabs" role="tablist" aria-label="Install method">
+            <button type="button" class="install-tab" role="tab" aria-selected="true" data-cmd="npx skills add Silvren/quiet-craft-ui">npx skills</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-cmd="git clone https://github.com/Silvren/quiet-craft-ui.git ~/.gemini/config/skills/quiet-craft-ui">Antigravity</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-cmd="git clone https://github.com/Silvren/quiet-craft-ui.git ~/.claude/skills/quiet-craft-ui">Claude Code</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-cmd="git clone https://github.com/Silvren/quiet-craft-ui.git .agents/skills/quiet-craft-ui">Codex / Cursor</button>
+            <button type="button" class="install-tab" role="tab" aria-selected="false" data-cmd="https://silvren.github.io/quiet-craft-ui/llms.txt">llms.txt URL</button>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" id="install-cmd">npx skills add Silvren/quiet-craft-ui</code>
+            <button type="button" class="copy-btn" id="copy-cmd">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Interactive Specimen -->
+      <section class="demo-section" aria-labelledby="demo-title">
+        <div class="section-head">
+          <h2 id="demo-title">Live Specimen — Floating Morphing Rail &amp; Dual-Theme Craft</h2>
+          <span class="section-meta">Click the top icon inside the island (or press <code>[</code>) to morph · Toggle theme top-right</span>
+        </div>
+
+        <div class="demo-stage">
+          <aside class="demo-rail" id="demo-rail" aria-label="Interactive sidebar demo">
+            <button type="button" class="demo-row" id="demo-toggle" title="Toggle collapse ([)">
+              <span class="demo-ic">
+                <svg width="19" height="19" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="30" height="30" rx="8" fill="#1D1C1A" />
+                  <path d="M13.69 8.13 A8.8 8.8 0 1 0 23.87 18.31 A7.2 7.2 0 1 1 13.69 8.13 Z" fill="#FEDA7C" />
+                </svg>
+              </span>
+              <span class="demo-copy"><strong>quiet-craft</strong><span class="mono" style="color:var(--ink-3);font-size:11px">[</span></span>
+            </button>
+            <div class="demo-rule" aria-hidden="true"></div>
+            <button type="button" class="demo-row is-active" data-demo-tab="overview">
+              <span class="demo-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              <span class="demo-copy"><span>Review Studio</span><span class="mono" style="color:var(--ink-3);font-size:11.5px">13</span></span>
+            </button>
+            <button type="button" class="demo-row" data-demo-tab="motion">
+              <span class="demo-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <span class="demo-copy"><span>Zero-Lag Springs</span><span class="mono" style="color:var(--ink-3);font-size:11.5px">0.81</span></span>
+            </button>
+            <button type="button" class="demo-row" data-demo-tab="redlines">
+              <span class="demo-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <span class="demo-copy"><span>Anti-AI Redlines</span><span class="mono" style="color:var(--ink-3);font-size:11.5px">28</span></span>
+            </button>
+            <div class="demo-row demo-orbit" aria-label="Lunar Orbit Progress Dial">
+              <span class="demo-ic">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="1.3 4.8" />
+                  <path d="M16 4 A12 12 0 0 1 26.8 10.8" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" />
+                  <circle cx="26.8" cy="10.8" r="2.1" fill="var(--accent)" />
+                  <path d="M14.8 11.8 A4.5 4.5 0 1 0 20 17 A3.7 3.7 0 1 1 14.8 11.8 Z" fill="var(--accent)" />
+                </svg>
+              </span>
+              <span class="demo-copy"><span>Lunar Orbit</span><span class="mono" style="font-size:11.5px">15/153</span></span>
+            </div>
+          </aside>
+
+          <div class="demo-canvas">
+            <div>
+              <h3 id="demo-heading">Borderless Canvas · 95% Monochrome</h3>
+              <p id="demo-body">Fixed-width copy dissolves smoothly behind the sweeping capsule edge while every icon stays pinned to a 0.0px vertical axis. Zero flex-width document reflow.</p>
+            </div>
+            <div class="swatch-strip" aria-label="Calibrated palette tokens">
+              <span class="swatch mono"><i style="background:#121212"></i>#121212 Dark</span>
+              <span class="swatch mono"><i style="background:#181817"></i>#181817 Island</span>
+              <span class="swatch mono"><i style="background:#F9F8F6"></i>#F9F8F6 Paper</span>
+              <span class="swatch mono"><i style="background:#FEDA7C"></i>#FEDA7C Moon</span>
+              <span class="swatch mono"><i style="background:#C68E2D"></i>#C68E2D Brass</span>
+            </div>
+            <dl class="demo-stats">
+              <div><dt>Redlines</dt><dd class="mono">28</dd></div>
+              <div><dt>Desktop Measures</dt><dd class="mono">6</dd></div>
+              <div><dt>Rail Axis Drift</dt><dd class="mono">0.0px</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Table -->
+      <section class="block" aria-labelledby="compare-title">
+        <div class="section-head">
+          <h2 id="compare-title">Generic AI Dashboards vs. quiet-craft-ui v2</h2>
+          <span class="section-meta">Concrete visual, structural, and engineering differences</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dimension</th><th>Generic AI Output</th><th>With quiet-craft-ui v2</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Surfaces</strong></td><td>Card-in-tray nested gray/white boxes</td><td>Borderless <code>#121212</code> / <code>#F9F8F6</code> canvas + <code>1px</code> whisper hairlines</td></tr>
+              <tr><td><strong>Color Budget</strong></td><td>Neon purple/blue pills &amp; CTAs everywhere</td><td><strong>95% monochrome</strong>; ≤5% reserved accent with independent light brass/honey ramp</td></tr>
+              <tr><td><strong>Desktop Proportions</strong></td><td>Stranded <code>720px</code> column or bloated KPI grid</td><td>Context-aware measures: <code>380 / 720 / 800 / 860 / 1000 / 1040px</code></td></tr>
+              <tr><td><strong>Morphing Sidebar</strong></td><td>In-flow flex width reflowing entire document</td><td>GPU-fixed <code>236px ↔ 60px</code> island, <code>0px</code> icon axis, FLIP footer, shared tooltip</td></tr>
+              <tr><td><strong>Progress UI</strong></td><td>Perfunctory <code>2px</code> horizontal gray bar</td><td>Zero-unmount brand micro-instrument (<code>32px</code> orbital dial + constellation + <code>1ch</code> roll)</td></tr>
+              <tr><td><strong>Calendar + Heatmap</strong></td><td>Stacked vertically chopping moons mid-month</td><td><code>1000px</code> <strong>Time-Horizon Split</strong>: above-the-fold Calendar + Year tabs</td></tr>
+              <tr><td><strong>Motion &amp; IME</strong></td><td>Laggy <code>mode="wait"</code> &amp; broken Pinyin shortcuts</td><td>Frame-0 routes, <code>mode="popLayout"</code> toggle, <code>!isComposing &amp;&amp; keyCode !== 229</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Progressive-Disclosure Modules -->
+      <section class="block" aria-labelledby="modules-title">
+        <div class="section-head">
+          <h2 id="modules-title">Progressive-Disclosure Skill Modules</h2>
+          <span class="section-meta"><code>SKILL.md</code> stays 113 lines; references load strictly on demand</span>
+        </div>
+        <div class="grid-2">
+          <a class="spec-item" href="./references/tokens-and-themes.md">
+            <strong>tokens-and-themes.md</strong>
+            <p>Moon Diary Dark, Notion Paper Light, floating island surfaces, celestial gold/brass tokens, 12-level heatmap ramps, and CJK-Latin kerning.</p>
+          </a>
+          <a class="spec-item" href="./references/proportions-and-layouts.md">
+            <strong>proportions-and-layouts.md</strong>
+            <p>Viewport measure matrix (380–1040px), 6 borderless archetypes including the 1000px Time-Horizon Split Studio, and grid-blowout defenses.</p>
+          </a>
+          <a class="spec-item" href="./references/floating-morph-sidebar.md">
+            <strong>floating-morph-sidebar.md</strong>
+            <p>GPU-fixed 236px↔60px capsule, 0px locked icon axis, fixed-width blur curtain, FLIP utility glide, shared spring tooltip, and Lunar Orbit Dial pattern.</p>
+          </a>
+          <a class="spec-item" href="./references/motion-and-interaction.md">
+            <strong>motion-and-interaction.md</strong>
+            <p>Calibrated ζ≈0.81–0.85 springs, zero-wait Frame-0 routes, simultaneous cross-rotate theme toggle, golden-ratio ambient gestures, and IME guards.</p>
+          </a>
+          <a class="spec-item" href="./references/anti-ai-redlines.md">
+            <strong>anti-ai-redlines.md</strong>
+            <p>28 veto-level aesthetic, CSS, motion, and browser-quirk redlines including Chromium select double-arrow and button UA padding drift fixes.</p>
+          </a>
+          <a class="spec-item" href="./references/cold-start-and-qa.md">
+            <strong>cold-start-and-qa.md</strong>
+            <p>5-minute cold-start checklist, Codex briefing prompt template, 4-viewport screenshot visual QA matrix, and zero-data-loss production rollout guide.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- FAQ (Mirrors JSON-LD FAQPage) -->
+      <section class="block" aria-labelledby="faq-title">
+        <div class="section-head">
+          <h2 id="faq-title">Frequently Asked Questions</h2>
+          <span class="section-meta">Direct technical answers for developers and AI engines</span>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How does quiet-craft-ui stop AI coding agents from generating generic AI dashboards?</summary>
+            <p>It enforces 28 concrete, testable visual and CSS redlines forbidding concentric card-in-tray boxes, bordered KPI walls, accent spam above 5%, multi-row pill walls, and miniature desktop layouts, paired with a mandatory 4-viewport dual-theme screenshot verification pass.</p>
+          </details>
+          <details>
+            <summary>How do you build a 120fps floating morphing sidebar without page layout thrashing?</summary>
+            <p>Isolate the morphing shell in <code>position: fixed</code> with <code>contain: layout style</code>, shift the main stage via decoupled CSS <code>padding-left</code>, lock expanded copy width so text dissolves cleanly behind the sweeping edge, keep the header brand in a single non-unmounting DOM node, FLIP-glide footer utility icons with <code>layout="position"</code>, and memoize adjacent heavy SVG heatmaps.</p>
+          </details>
+          <details>
+            <summary>Why should an annual 52-week heatmap not be stacked above a large-icon calendar or rotated vertically?</summary>
+            <p>Stacking a 52-week heatmap above a 5-row 46px expressive calendar slices the monthly grid in half and hides clicked day details below the fold, while rotating a 52-week matrix vertically produces an awkward 7.4:1 strip that breaks left-to-right reading. Splitting by time horizon into above-the-fold Calendar (left full month + right sticky live detail) and Year (5 KPIs + 15px heatmap + 2-column trends) on a consistent 1000px measure keeps both views intact above the fold.</p>
+          </details>
+          <details>
+            <summary>How does it handle Chinese/CJK IME shortcut collisions and Chromium native select double arrows?</summary>
+            <p>Every shortcut checks <code>!event.isComposing &amp;&amp; event.keyCode !== 229</code>, defers <code>/</code> search focus via <code>requestAnimationFrame</code> after <code>preventDefault()</code>, and calls <code>preventDefault()</code> on <code>Escape</code> inside <code>input[type="search"]</code> before clearing and blurring to <code>#main-content</code>. For Chromium <code>&lt;select&gt;</code> elements, it pairs <code>-webkit-appearance: none; appearance: none;</code> with <code>select::picker-icon { display: none; }</code> and avoids shorthand <code>background:</code> overrides.</p>
+          </details>
+          <details>
+            <summary>Which frameworks and AI coding agents are supported?</summary>
+            <p>The skill follows the open <code>agentskills.io</code> standard (installable via <code>npx skills add Silvren/quiet-craft-ui</code> across Claude Code, Codex, Cursor, Windsurf, GitHub Copilot, and Google Antigravity) and its tokens, measures, springs, and redlines adapt cleanly to React, Next.js, Vue, Svelte, Tailwind v4, JavaFX, SwiftUI, and Flutter.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>MIT License · Built by <a href="https://github.com/Silvren">Silvren</a></span>
+      <span>
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="./llms-full.txt">llms-full.txt</a> ·
+        <a href="./robots.txt">robots.txt</a> ·
+        <a href="./sitemap.xml">sitemap.xml</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var sunSvg = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+      var moonSvg = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      function syncTheme() {
+        var t = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        themeIcon.innerHTML = t === 'dark' ? sunSvg : moonSvg;
+        if (metaTheme) metaTheme.content = t === 'dark' ? '#121212' : '#F9F8F6';
+      }
+      syncTheme();
+
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        document.documentElement.style.colorScheme = next;
+        try { localStorage.setItem('qcui-site-theme', next); } catch (e) {}
+        syncTheme();
+      });
+
+      // Install tab switcher & 1-click copy
+      var cmdEl = document.getElementById('install-cmd');
+      var copyBtn = document.getElementById('copy-cmd');
+      document.querySelectorAll('.install-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.install-tab').forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+          tab.setAttribute('aria-selected', 'true');
+          cmdEl.textContent = tab.dataset.cmd;
+          copyBtn.textContent = 'Copy';
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard?.writeText(cmdEl.textContent).then(function () {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600);
+        });
+      });
+
+      // Interactive mini floating rail demo
+      var rail = document.getElementById('demo-rail');
+      var toggle = document.getElementById('demo-toggle');
+      var heading = document.getElementById('demo-heading');
+      var body = document.getElementById('demo-body');
+      var copyMap = {
+        overview: ['Borderless Canvas · 95% Monochrome', 'Fixed-width copy dissolves smoothly behind the sweeping capsule edge while every icon stays pinned to a 0.0px vertical axis. Zero flex-width document reflow.'],
+        motion: ['Zero-Lag Physics · ζ ≈ 0.81–0.85', 'Shell spring (380/30/0.9), Frame-0 route mounts without mode="wait" pauses, simultaneous popLayout icon rotation, and GPU scaleX progress bars.'],
+        redlines: ['28 Veto-Level Anti-AI Redlines', 'Eliminates card-in-tray boxes, KPI clutter, button UA padding axis drift, Chromium select double arrows, and Chinese IME shortcut collisions.']
+      };
+
+      toggle.addEventListener('click', function () {
+        rail.classList.toggle('is-collapsed');
+      });
+
+      document.querySelectorAll('[data-demo-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-demo-tab]').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          var entry = copyMap[btn.dataset.demoTab];
+          if (entry) { heading.textContent = entry[0]; body.textContent = entry[1]; }
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.isComposing || e.keyCode === 229 || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
+        if (e.key === '[') rail.classList.toggle('is-collapsed');
+      });
+    })();
+  </script>
+</body>
+</html>

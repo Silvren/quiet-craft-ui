@@ -2,7 +2,7 @@
 
 **一套面向 Claude Code、OpenAI Codex、Cursor、Windsurf、GitHub Copilot 与 Google Antigravity 的反 AI 味极简 UI 设计、物理动效与实机视觉验收 Skill（兼容 `agentskills.io` 开放规范）。**
 
-[English](./README.md) · [简体中文](./README.zh-CN.md) · [SKILL.md](./SKILL.md) · [llms.txt](./llms.txt) · [llms-full.txt](./llms-full.txt) · [更新日志](./CHANGELOG.md)
+[在线主页](https://silvren.github.io/quiet-craft-ui/) · [English](./README.md) · [简体中文](./README.zh-CN.md) · [SKILL.md](./SKILL.md) · [llms.txt](./llms.txt) · [llms-full.txt](./llms-full.txt) · [更新日志](./CHANGELOG.md)
 
 > **一句话定位**：`quiet-craft-ui` 将 **月亮日记暗夜（`#121212`）**、**Notion 纸白（`#F9F8F6`）**、**Things 3**、**Linear**、**Bear** 与 **Apple 原生应用** 的高质感工艺沉淀为 AI 编码助手可直接执行的 6 阶段规范——内含 **28 条反 AI 味否决级红线**、**GPU 独立层 120fps 悬浮变形侧栏**、**品牌化微缩进度仪（月轨星仪范式）**、**时间尺度分焦双栏回顾页**、**中文输入法（IME）安全快捷键** 与 **四视口双主题截图闭环验收**。
 

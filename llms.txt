@@ -8,6 +8,7 @@ Base URL: https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/
 
 ## Core Skill & Overview
 
+- [Website](https://silvren.github.io/quiet-craft-ui/): Interactive dual-theme specimen, installation switcher, structured JSON-LD metadata, and FAQ.
 - [SKILL.md](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/SKILL.md): Primary 6-phase cold-start-to-ship Agent Skill playbook (Mode A direct build and Mode B Codex/agent briefing).
 - [README.md](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/README.md): English overview, installation matrix, comparison vs. generic AI UIs, quick reference, and FAQ.
 - [README.zh-CN.md](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/README.zh-CN.md): Chinese (Simplified) overview, installation instructions, and core craft summary.
