@@ -203,6 +203,8 @@
       font-weight: 700;
       font-size: 15.5px;
       letter-spacing: -0.025em;
+      white-space: nowrap;
+      flex: none;
     }
 
     .top-links {
@@ -243,6 +245,8 @@
     .hero {
       padding: clamp(36px, 6vh, 60px) 0 36px;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
       gap: 18px;
     }
 
@@ -311,6 +315,8 @@
     .install-box {
       margin-top: 12px;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
       gap: 10px;
     }
 
@@ -323,7 +329,10 @@
       width: fit-content;
       max-width: 100%;
       overflow-x: auto;
+      scrollbar-width: none;
     }
+
+    .install-tabs::-webkit-scrollbar { display: none; }
 
     .install-tab {
       border: 0;
@@ -343,11 +352,18 @@
       font-weight: 600;
     }
 
+    :root[data-theme="light"] .install-tab[aria-selected="true"] {
+      background: var(--bg-card);
+      box-shadow: 0 1px 2px rgba(44, 44, 42, 0.07);
+    }
+
     .cmd-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      min-width: 0;
+      max-width: 100%;
       padding: 10px 12px 10px 16px;
       border: 1px solid var(--border-card);
       border-radius: 10px;
@@ -355,12 +371,16 @@
     }
 
     .cmd-code {
+      flex: 1;
+      min-width: 0;
       font-size: 13px;
       color: var(--ink-1);
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
     }
+
+    .cmd-code::-webkit-scrollbar { display: none; }
 
     .copy-btn {
       flex: none;
@@ -382,6 +402,8 @@
       padding: 28px 0 36px;
       border-top: 1px solid var(--border);
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
       gap: 14px;
     }
 
@@ -528,6 +550,8 @@
       padding: 32px 0;
       border-top: 1px solid var(--border);
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
       gap: 18px;
     }
 
@@ -640,10 +664,18 @@
     footer a:hover { color: var(--ink-1); }
 
     @media (max-width: 720px) {
+      .page { width: calc(100% - 32px); }
+      .topbar { gap: 10px; }
+      .top-links { gap: 2px; }
+      .top-link { padding: 5px 7px; font-size: 12px; }
       .demo-stage { flex-direction: column; }
       .demo-rail, .demo-rail.is-collapsed { width: 100%; border-radius: 14px; }
       .demo-rail.is-collapsed .demo-copy { opacity: 1; filter: none; }
       .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .top-link[href="./SKILL.md"] { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
