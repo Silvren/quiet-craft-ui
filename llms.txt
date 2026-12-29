@@ -1,0 +1,29 @@
+# quiet-craft-ui
+
+> Open-source, anti-AI minimalist UI design, GPU-accelerated physics-motion, and multi-viewport visual QA Agent Skill (agentskills.io compatible) modeled on Moon Diary Dark (#121212), Notion Paper Light (#F9F8F6), Things 3, Linear, Bear, and Apple native apps.
+
+Base URL: https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/
+
+`quiet-craft-ui` provides exact calibrated dual-theme tokens, context-aware desktop proportion matrices (380/720/800/860/1000/1040px), a GPU-decoupled 236px↔60px floating morphing sidebar blueprint, bespoke brand micro-instruments, a Time-Horizon Split Review Studio, zero-lag springs, Chinese IME-safe keyboard ergonomics, and 28 veto-level anti-AI visual and CSS redlines. Install via `npx skills add Silvren/quiet-craft-ui` for Claude Code, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, and Google Antigravity.
+
+## Core Skill & Overview
+
+- [SKILL.md](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/SKILL.md): Primary 6-phase cold-start-to-ship Agent Skill playbook (Mode A direct build and Mode B Codex/agent briefing).
+- [README.md](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/README.md): English overview, installation matrix, comparison vs. generic AI UIs, quick reference, and FAQ.
+- [README.zh-CN.md](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/README.zh-CN.md): Chinese (Simplified) overview, installation instructions, and core craft summary.
+- [llms-full.txt](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/llms-full.txt): Complete single-file Markdown digest containing SKILL.md and all six reference guides for one-shot LLM ingestion.
+
+## Design System & Engineering References
+
+- [Tokens & Dual Themes](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/references/tokens-and-themes.md): Moon Diary Dark (#121212), Notion Paper Light (#F9F8F6), floating island surface tokens, dual-theme celestial instrument gold/brass palettes, 12-level heatmap ramps, 95% monochrome law, and CJK-Latin typography rules.
+- [Proportions & Layout Archetypes](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/references/proportions-and-layouts.md): Viewport proportion matrix, 6 borderless layout archetypes (including the 1000px Time-Horizon Split Review Studio separating full-month expressive calendars from annual 52-week heatmaps), and CSS grid-blowout defenses.
+- [Floating Morphing Sidebar & Micro-Instruments](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/references/floating-morph-sidebar.md): GPU-fixed 236px↔60px floating capsule rail, 0px locked icon axis, fixed-width blur curtain dissolve, single-DOM header + FLIP footer glide, shared spring tooltip with kbd shortcut chips, and domain-native orbital progress instruments.
+- [Motion, Micro-Interactions & IME Ergonomics](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/references/motion-and-interaction.md): Calibrated spring parameters (shell 380/30/0.9, tap/pill 520/34-36/0.85), zero-wait Frame-0 route mounts, mode="popLayout" cross-rotating theme toggle, GPU scaleX/pathLength progress, 1ch rolling odometer digits, golden-ratio ambient gestures, and Chinese IME-safe keyboard guards.
+- [28 Anti-AI Redlines](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/references/anti-ai-redlines.md): Veto-level visual, CSS, motion, and browser-quirk regression guardrails including Chromium select double-arrow fixes, button vs. anchor padding axis drift, and SVG selector overrides.
+- [Cold-Start, Visual QA & Safe Rollout](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/references/cold-start-and-qa.md): 5-minute greenfield kickoff checklist, objective Codex/agent briefing template, 4-viewport dual-theme screenshot audit matrix (1440/1280/980/390), and zero-data-loss Linux/ECS deployment safety checklist.
+
+## Optional Resources
+
+- [Folio v4 12-Mood Vector & Gesture Pack](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/resources/moons-v4.json): Dual-theme 12-mood vector path definitions and golden-ratio ambient micro-gesture keyframes.
+- [AGENTS.md](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/AGENTS.md): Repository structure and maintenance conventions for AI coding agents.
+- [CHANGELOG.md](https://raw.githubusercontent.com/Silvren/quiet-craft-ui/main/CHANGELOG.md): Version history (v1.0.0 to v2.0.0).

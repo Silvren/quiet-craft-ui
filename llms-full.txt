@@ -1,0 +1,747 @@
+# quiet-craft-ui — Full LLM Context Digest (v2.0.0)
+
+> Repository: https://github.com/Silvren/quiet-craft-ui
+> Install: `npx skills add Silvren/quiet-craft-ui`
+> License: MIT
+
+---
+
+<!-- SOURCE: SKILL.md -->
+
+---
+name: quiet-craft-ui
+description: >-
+  End-to-end UI design, cold-start visual architecture, anti-AI refinement,
+  physics-based micro-interaction, and multi-viewport visual QA workflow modeled
+  on Moon Diary Dark, Notion Paper Light, Things 3, Linear, Bear, and Apple native
+  apps. Use whenever designing a new web/desktop/mobile UI from scratch (cold
+  start), redesigning an ugly or "AI-looking" interface, calibrating desktop/mobile
+  proportions and color palettes, polishing motion and Chinese-IME-safe keyboard
+  ergonomics, or writing high-craft UI design specifications/prompts for Codex or
+  another coding agent.
+---
+
+# Quiet Craft UI — Cold-Start to Ship Playbook
+
+Act as full **Product & Design Lead** with proactive editorial authority: never leave awkward proportions, cramped controls, noisy borders, or verbose copy intact assuming the user prefers them. Spot and eliminate every visual, spatial, and interaction defect before shipping.
+
+## Operating Modes
+
+- **Mode A — Direct Design & Build**: Execute Phases 0–5 end-to-end across Web (React/Vue/Svelte/HTML), Desktop (JavaFX/Electron/Tauri/Flutter/SwiftUI), or Mobile.
+- **Mode B — Directing Another Agent (e.g., Codex)**: Run Phase 0 and hand off a sharp, objective, requirement-driven brief using the template in [cold-start-and-qa.md](./references/cold-start-and-qa.md) (specify exact visual outcomes, tokens, anti-AI redlines, and objective verification bars without prescribing how the other agent explores or searches).
+
+---
+
+## Reference Map (Load On Demand)
+
+- **Color tokens, typography & dual themes**: [references/tokens-and-themes.md](./references/tokens-and-themes.md)
+- **Viewport proportion matrix & 6 layout archetypes**: [references/proportions-and-layouts.md](./references/proportions-and-layouts.md)
+- **Floating morphing sidebar & micro-instruments**: [references/floating-morph-sidebar.md](./references/floating-morph-sidebar.md)
+- **28 Anti-AI visual & CSS/UX redlines**: [references/anti-ai-redlines.md](./references/anti-ai-redlines.md)
+- **Physics springs, ambient micro-gestures & IME-safe shortcuts**: [references/motion-and-interaction.md](./references/motion-and-interaction.md)
+- **Cold-start kickoff, Codex prompt template, 4-viewport QA & safe rollout**: [references/cold-start-and-qa.md](./references/cold-start-and-qa.md)
+- **Optional visual asset pack (Folio v4 12-mood moons + gesture frames)**: [resources/moons-v4.json](./resources/moons-v4.json)
+
+---
+
+## The 6-Phase Cold-Start-to-Ship Workflow
+
+### Phase 0: Cold-Start Scoping & Real-Data Audit (Never Design Blind)
+
+1. **Determine Data Reality Before Drawing a Single Pixel**:
+   - **Existing app refactor**: Inspect real database row counts, text lengths (e.g., 3,000-character technical notes vs one-line memos), item cardinality (e.g., 153 lessons vs 5 items), and temporal sparsity (e.g., current month empty while previous month holds records).
+   - **Cold start (greenfield)**: Write down the realistic content shape of every core screen (title length, body length, typical item count, empty state, peak density state) using the checklist in [cold-start-and-qa.md](./references/cold-start-and-qa.md).
+2. **Lock Aesthetic Anchors**:
+   - Default signature baseline: **Moon Diary Dark (`#121212`) + Notion Paper Light (`#F9F8F6`)**, **Things 3 / Bear** calm single-column paper rhythm, **Linear / Raycast** crisp navigation & keyboard speed.
+   - If the user provides visual reference screenshots, match exact luminance, surface contrast, and proportions — never imitate halfway.
+3. **Strip Low-Value Noise Early**: Remove redundant subtitles, decorative banners, fake KPI boxes, breadcrumb bars, and instructional prose before writing layout code.
+
+### Phase 1: Borderless Canvas & 95% Monochrome Discipline
+
+Read [references/tokens-and-themes.md](./references/tokens-and-themes.md) before writing CSS/theme tokens.
+
+- **Borderless Canvas First**: Place content directly on the primary canvas (`#121212` dark / `#F9F8F6` light). Establish hierarchy through typographic scale, generous negative space, and whisper `rgba` hairline dividers (`0.06–0.10` opacity) — never concentric card-in-tray boxes.
+- **95% Restrained Monochrome**: Primary actions, checkboxes, active navigation highlights, and progress bars stay monochrome (`#F0F0F0/#121212` dark; `#2C2C2A/#FFFFFF` light). Reserve signature accent color strictly for ≤5% meaningful focal elements (hero illustration/mood icons, today ring, heatmap/sparkline data intensity).
+- **Independent Dual-Theme Calibration**: Never copy dark accent hues onto light surfaces unchanged. Light mode requires its own warm paper ramp (`#F9F8F6` / `#F3F2EF` / `#FFFFFF`), adjusted hairline contrast, and dedicated illustration palette (deeper warm ink, muted honey highlights, subtle rim stroke).
+- **Pure-Icon Controls**: Theme toggle is a pure-icon rotating Sun ↔ Crescent button with zero text labels. Visual pickers display zero text clutter underneath icons (surface hovered item labels quietly in the modal header).
+
+### Phase 2: Viewport-Calibrated Scale & Layout Archetypes
+
+Read [references/proportions-and-layouts.md](./references/proportions-and-layouts.md) and [references/anti-ai-redlines.md](./references/anti-ai-redlines.md).
+
+- **Never Port Small-Window Proportions onto Desktop Browsers**: A `720px` column with `12–13px` type looks balanced inside a `1080×720` desktop window, but looks miniature and lost in void on `1440×900`–`1920×1080` displays.
+- **Assign Context-Aware Measures**:
+  - Auth / Focused modal: `380px`
+  - Settings / Preferences: `720px`
+  - Single-column action sheet: `800px`
+  - Reading, Notes & Search studios: `860px`
+  - Time-Horizon Review Studio (`月历 | 全年`): `1000px`
+  - Multi-stage 2-column Docs / Curriculum studios: `1040px`
+- **Desktop Scale Baseline**: `14.5px` body, `28px` H1 (`-0.03em`), `14px` sidebar items (`236px ↔ 60px` GPU-fixed floating morphing island or flush rail), `36–38px` desktop controls (`44px` auth/touch targets), `16px` default long-form Markdown reading/writing font size, `clamp(32px, 5vh, 56px)` top breathing room.
+- **Select Clean Archetypes Over Clutter**:
+  - Split expressive large-icon calendars and annual 52-week heatmaps by **time horizon** (`月历` left full month + right sticky day detail; `全年` 5 KPIs + 52-week heatmap + 2-col trends) so both fit 100% above the fold — never stack both into a truncated column or rotate a 52-week heatmap vertically.
+  - Replace 10+ wrapping filter pills (3-row walls) with a sticky `288px` collapsible left tree rail on desktop and an auto-centering horizontal pill strip on mobile.
+  - Replace generic 2px sidebar progress bars with a zero-unmount domain-native micro-instrument (see [references/floating-morph-sidebar.md](./references/floating-morph-sidebar.md)).
+  - Anchor primary page capsules in normal flow beneath their stage instead of `position: fixed` overlays that collide with scrolled content below.
+  - Lock CSS grids containing tables/code blocks with `grid-template-columns: minmax(0, 1fr); min-width: 0;`.
+
+### Phase 3: Physics Motion, Micro-Interactions & IME-Safe Ergonomics
+
+Read [references/motion-and-interaction.md](./references/motion-and-interaction.md) and [references/floating-morph-sidebar.md](./references/floating-morph-sidebar.md).
+
+- **Zero-Lag Physics**: Stationary UI stays 100% calm; craft reveals itself in motion. Use responsive springs ($\zeta \approx 0.81\text{–}0.85$: `shell 380/30/0.9`, `tap/pill 520/34–36/0.85`), **zero-wait Frame-0 route mount (`140–160ms`)** and **simultaneous `mode="popLayout"` icon cross-rotation** (never `mode="wait"` artificial stalls), GPU `scaleX`/`pathLength` progress, and full `prefers-reduced-motion` compliance.
+- **Zero-Reflow Morphing**: Isolate floating morphing sidebars in `position: fixed` (`contain: layout style`), `memo()` heavy SVG grids with guarded `ResizeObserver`, and never unmount/remount headers or footers mid-morph (use single-DOM brand + FLIP `layout="position"` utility glide).
+- **Ambient Life Without Noise**: If using expressive icons/mascots, stagger micro-gestures via golden ratio (`((seq++) * 0.618033989) % 1`), scale amplitude proportionally to icon size, keep empty/placeholder states strictly motionless, and pause cleanly on `document.hidden`.
+- **Keyboard & Chinese IME Craft**:
+  - Always guard shortcuts with `!event.isComposing && event.keyCode !== 229` and skip editable controls (`input, textarea, select, [contenteditable]`).
+  - Defer `/` search focus via `requestAnimationFrame` after `preventDefault()` to avoid stray `/` insertion, and handle `<input type="search">` `Escape` with `preventDefault()` → clear-then-blur-to-`#main-content`.
+  - Clear `role="dialog"` on frame 0 when closing modals (`useIsPresent()`) so global shortcuts resume instantly.
+  - Provide long-document ergonomics: `Ctrl/Cmd + S` quick save, sticky translucent bottom save footer, and smart empty-state shortcuts (e.g., jump to latest recorded month / current active item).
+
+### Phase 4: Isolated Real-Data Preview & 4-Viewport Visual QA
+
+Read [references/cold-start-and-qa.md](./references/cold-start-and-qa.md).
+
+1. Seed an **isolated preview database/state** containing realistic production-shaped data (long 2,000+ char Markdown with tables & code blocks, multi-month sparse records, dense lists). Never write test data to production storage.
+2. Run a zero-warning production build (`npm run build` / `mvn clean test` / equivalent).
+3. Launch the local preview and verify interactively across **4 viewports × 2 themes**:
+   - `1440×900` (Dark & Light — primary desktop proportion & contrast check)
+   - `1280×800` (Dark — laptop viewport balance & sidebar collapse check)
+   - `980×800` (Narrow desktop — wide table/code-block containment & top-right action visibility)
+   - `390×844` (Mobile — `scrollWidth <= innerWidth`, bottom dock alignment, bottom-sheet modal, auto-scrolled horizontal pills)
+4. Require **0 console errors** and **0 failed network requests**.
+
+### Phase 5: Screenshot-Driven Second-Pass Polish & Safe Rollout
+
+1. **Visually Inspect Every Captured Screenshot Directly**: Never trust DOM bounding boxes alone. Look specifically for:
+   - CJK + monospace kerning glitches (never apply `.mono` to mixed Chinese labels; wrap numerals only or use `font-variant-numeric: tabular-nums`).
+   - Clipped buttons, off-center active pills, floating collisions, raw browser date/select icons, and underdamped indicator drift on resize.
+2. **Always Execute a Second Polish Pass**: Fix every visual or behavioral defect discovered in Phase 4, rebuild, and re-verify the fixed states via fresh screenshots.
+3. **Production Deployment Safety (When Deploying to a Live Server)**:
+   - Trigger official DB backup first; snapshot pre-deploy `PRAGMA quick_check` and exact table row counts.
+   - Deploy cleanly via versioned release directory (`/opt/<app>/releases/<timestamp>-<slug>`) with `755` directory permissions, atomic `current` symlink switch, and preserved rollback release.
+   - Verify `systemctl is-active`, post-deploy `PRAGMA quick_check` + 100% identical row counts across all tables, and live HTTPS check across Dark, Light, and Mobile without exposing private data.
+
+---
+
+<!-- SOURCE: references/tokens-and-themes.md -->
+
+# Color Tokens, Dual Themes & Typography Reference
+
+Exact battle-tested design tokens distilled from **Folio** (JavaFX) and **Sylvaren v2** (Web). Adapt seamlessly to CSS custom properties, Tailwind v4 `@theme`, JavaFX CSS, SwiftUI, or Flutter `ThemeData`.
+
+---
+
+## 1. Moon Diary Dark (`:root` / Default)
+
+Neutral pure-charcoal ramp with zero blue/purple cast. Warmth enters strictly through the ≤5% reserved accent slot.
+
+| Token | Hex / Value | Role |
+| :--- | :--- | :--- |
+| `--bg-canvas` | `#121212` | Primary borderless page canvas |
+| `--bg-sidebar` | `#171717` | Left navigation rail & mobile dock base |
+| `--bg-input` | `#1A1A1A` | Text fields, search bars, code blocks |
+| `--float-pill-bg` | `#1D1D1D` | Floating / flow-anchored action capsules |
+| `--pill-bg` | `#1E1E1E` | Segmented control tracks & quiet filter pills |
+| `--bg-card` | `#1F1F1F` | Modal dialogs, popovers, two-tone card body |
+| `--bg-hover` | `#212121` | Subtle row / button hover fill |
+| `--bg-active` / `--bg-card-top` | `#272727` | Active nav item, card cover strip |
+| `--picker-hover` / `--pill-active` | `#2B2B2B` | Active filter pill, picker hover cell |
+| `--picker-selected` | `#333333` | Selected picker tile |
+| `--border-row` | `rgba(255, 255, 255, 0.06)` | Whisper row hairline divider |
+| `--border` | `rgba(255, 255, 255, 0.08)` | Section & sidebar structural hairline |
+| `--border-card` | `rgba(255, 255, 255, 0.10)` | Card, modal, input resting border |
+| `--border-hover` | `rgba(255, 255, 255, 0.17)` | Interactive hover / focus border |
+| `--scrim` | `rgba(0, 0, 0, 0.50)` | Modal backdrop (pair with `blur(5px)`) |
+| `--ink-1` | `#F0F0F0` | Primary headings & body copy |
+| `--ink-2` | `#B3B3B3` | Secondary text, inactive nav labels |
+| `--ink-3` | `#8A8A8A` | Metadata, timestamps, subtle icons |
+| `--ink-placeholder` | `#646464` | Input placeholder text |
+| `--btn-primary-bg` / `-fg` | `#F0F0F0` / `#121212` | Crisp monochrome primary button (hover `#FFFFFF`) |
+| `--danger` | `#E06C65` | Destructive action / error ink only |
+| `--shadow-subtle` | `0 1px 2px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.04)` | Recessed pill / card lift |
+| `--shadow-float` | `0 16px 44px rgba(0, 0, 0, 0.54)` | Popovers, dialogs, floating sheets |
+
+---
+
+## 2. Notion Paper Light (`:root[data-theme="light"]`)
+
+Warm gallery paper ramp — never harsh sterile `#FFFFFF` canvas with cold `#E5E7EB` gray borders.
+
+| Token | Hex / Value | Role |
+| :--- | :--- | :--- |
+| `--bg-canvas` | `#F9F8F6` | Warm Notion paper page canvas |
+| `--bg-sidebar` | `#F3F2EF` | Warm recessed sidebar & code block surface |
+| `--bg-card` / `--bg-input` | `#FFFFFF` | Crisp elevated card, dialog, input surface |
+| `--bg-card-top` | `#F0EFED` | Two-tone card top cover band |
+| `--pill-bg` | `#F0EFEC` | Segmented control track & filter pills |
+| `--bg-hover` | `#EFECE8` | Warm stone hover wash |
+| `--bg-active` | `#E8E6E1` | Active sidebar row & pressed surfaces |
+| `--pill-active` | `#E5E3DE` | Active filter pill |
+| `--border-row` | `rgba(44, 44, 42, 0.065)` | Whisper row divider |
+| `--border` | `rgba(44, 44, 42, 0.085)` | Section & sidebar hairline |
+| `--border-card` | `rgba(44, 44, 42, 0.105)` | Card, modal, input border |
+| `--border-hover` | `rgba(44, 44, 42, 0.20)` | Interactive hover border |
+| `--scrim` | `rgba(44, 44, 42, 0.18)` | Soft light modal backdrop |
+| `--ink-1` | `#2C2C2A` | Primary charcoal ink (never harsh `#000000`) |
+| `--ink-icon` | `#383836` | High-contrast active icon & today pill ink |
+| `--ink-2` | `#76736E` | Secondary warm gray copy |
+| `--ink-3` | `#8D8B86` | Metadata, dates, quiet hints |
+| `--ink-placeholder` | `#A4A19B` | Input placeholder |
+| `--btn-primary-bg` / `-fg` | `#2C2C2A` / `#FFFFFF` | Crisp monochrome primary button (hover `#1D1D1B`) |
+| `--danger` | `#C24942` | Destructive action / error ink |
+| `--shadow-subtle` | `0 1px 2px rgba(44, 44, 42, 0.05)` | Subtle elevation |
+| `--shadow-float` | `0 12px 36px rgba(44, 44, 42, 0.11)` | Elevated popovers & pickers |
+
+---
+
+## 2.5 Floating Island Surface & Bespoke Instrument Tokens
+
+When pairing a floating rounded sidebar (`236px ↔ 60px`) with a bespoke brand emblem or celestial progress dial (e.g., `BrandMark` obsidian squircle & `LunarOrbitDial`), keep both themes independently calibrated:
+
+| Semantic Slot | Dark (`#121212`) | Light (`#F9F8F6`) | Role |
+| :--- | :--- | :--- | :--- |
+| `--ms-face` | `#181817` | `#FDFCFA` | Floating sidebar island surface (whisper elevation above canvas) |
+| `--ms-edge` | `rgba(255, 255, 255, 0.085)` | `rgba(44, 44, 42, 0.09)` | Inset hairline border around floating shell |
+| `--ms-specular` | `rgba(255, 255, 255, 0.06)` | `rgba(255, 255, 255, 0.92)` | Top-edge `1px` inset light catch |
+| `--ms-active` | `#272726` | `#EFECE7` | Active morphing navigation pill |
+| `--ms-tip-bg` / `-fg` | `#2B2B2A` / `#F4F3F0` | `#2C2C2A` / `#F9F8F6` | High-contrast dark floating rail tooltip in both themes |
+| `--ms-orbit-start` → `-end` | `#FFECAF` → `#E6B958` | `#DFB15B` → `#B17C24` | Progress dial gradient (starlight gold dark; burnished brass light) |
+| `--ms-orbit-star` / `--ms-node-done` | `#FFF7DE` / `#FEDA7C` | `#986514` / `#C68E2D` | Orbiting tip node & completed stage constellation dots |
+| `--brand-tile-top` → `-bottom` | `#2B2A27` → `#181817` | `#32312E` → `#1D1C1A` | Obsidian Apple-squircle brand jewel tile |
+
+---
+
+## 3. The 95% Monochrome Accent Law & Dual-Theme Illustration Formula
+
+**Rule**: Keep 95%+ of the UI strictly neutral monochrome. Use your signature warm accent ONLY on:
+1. Expressive signature illustrations/icons (e.g., 12-mood moons)
+2. Today's active date marker (`--today-pill-border`)
+3. Continuous data intensity (heatmaps & dot-matrix sparklines)
+
+**NEVER** paint primary CTA buttons, nav active pills, category tags, badges, or generic borders with bright yellow/purple/neon accents.
+
+### Dual-Theme Illustration Palette Adaptation (Folio v4 Formula)
+Never reuse raw dark-mode bright yellow (`#FEDA7C`) and `#121212` ink directly on `#F9F8F6` paper — it looks glaring and detached. Always build a dedicated light-mode illustration ramp:
+
+| Semantic Slot | Dark Theme (`#121212`) | Light Theme (`#F9F8F6`) | Why |
+| :--- | :--- | :--- | :--- |
+| Lit highlight (`--moon-light`) | `#FEDA7C` | `#F1CC82` | Lower glare, honey warmth against warm white |
+| Shadow side (`--moon-shadow`) | `#A19680` | `#C5B8A4` | Lighter warm stone so shadowed icons stay gentle |
+| Facial / line ink (`--moon-ink`) | `#121212` | `#433A30` | Deep espresso ink feels printed on paper |
+| Translucent gesture (`--moon-hand`) | `rgba(0, 0, 0, 0.31)` | `rgba(88, 63, 39, 0.47)` | Warm sepia translucency instead of muddy gray |
+| Rim outline (`--moon-rim`) | `transparent` | `rgba(118, 84, 46, 0.20)` | Subtle hairline separates honey tone from light paper |
+| Unlit / empty circle (`--moon-unlit`) | `#303030` | `#E8E6E2` | Quiet placeholder disc |
+| Dot-matrix idle / lit / peak | `#292929` / `#B59D63` / `#FEDA7C` | `#E5E3DF` / `#DFB763` / `#BA8426` | Invert luminance progression in light mode |
+
+### Heatmap Intensity Scale & Calmer Empty Cells
+- **Dark** (keep level-0 quiet against `#121212` so sparse real-world calendars look like woven dark texture rather than bright gray pegboards):
+  `#1B1B1B` (0) → `#302B22` → `#41392B` → `#554A34` → `#6A5C3D` → `#806F47` → `#968251` → `#AD955B` → `#C4A964` → `#D8BB6C` → `#E9CA73` → `#F4D378` → `#FEDA7C` (12). Cell stroke: `rgba(255, 255, 255, 0.025)`.
+- **Light**:
+  `#EEECE7` (0) → `#F5EEDB` → `#F3E5C2` → `#F0DBA8` → `#EDCF8D` → `#E9C373` → `#E3B45A` → `#DAA342` → `#CC9230` → `#BA7F23` → `#A36C1A` → `#8B5A13` → `#70460D` (12). Cell stroke: `rgba(44, 44, 42, 0.035)`.
+- **Rules**:
+  1. In light mode, high-intensity heatmap cells get darker/richer (`#70460D` with white overlay text), NOT brighter.
+  2. Even when underlying scoring uses finer levels (e.g. 12 bands), display a clean **5-stop visual legend** (`少 □ ■ ■ ■ ■ 多` sampling levels `0, 3, 6, 9, 12`) — 13-square legends look cluttered and reduce contrast clarity.
+
+---
+
+## 4. Typography & CJK-Latin Kerning Rules
+
+```css
+:root {
+  font-family: Manrope, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Segoe UI", -apple-system, sans-serif;
+  --mono: "Cascadia Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-synthesis: none;
+  line-height: 1.62;
+}
+```
+
+### Critical CJK + Numeric Kerning Rules
+1. **NEVER put `.mono` on a container holding Chinese words** (e.g., `<span class="mono">近 28 天趋势</span>` or `<span class="mono">41,434 词条</span>`). Monospace fonts force awkward wide gaps around CJK glyphs.
+2. **Instead**:
+   - Either wrap **only the digits/dates** in `<span class="mono">41,434</span> 词条`, OR
+   - Keep the UI font and apply `font-variant-numeric: tabular-nums;` for smooth aligned numerals inside mixed CJK labels.
+3. **Code Block Syntax Harmony**: Match syntax highlight tokens to the paper temperature (desaturated rose keywords `#E09199`/`#A4374C`, warm amber functions `#DFC07D`/`#8F6116`, sage strings `#9EC496`/`#2F6B38`, muted stone comments `#7D7B75`/`#8C8982`). Avoid neon VS Code Rainbow themes on calm workspaces.
+
+---
+
+<!-- SOURCE: references/proportions-and-layouts.md -->
+
+# Viewport Proportion Matrix & Layout Archetypes
+
+The #1 cause of "something feels off" in desktop web apps is **misaligned spatial scale**: either bloated dashboard boxes or miniature `12px`/`720px` components floating in a `1440px–1920px` void. Use these calibrated dimensions as your default blueprint.
+
+---
+
+## 1. Context-Aware Desktop Column Measures
+
+Never force every page into one identical `max-width`. Choose measure by task density:
+
+| Page Archetype | Desktop Width | Side Gutter | Top Breathing Room | Why |
+| :--- | :--- | :--- | :--- | :--- |
+| **Auth / Login / Focused Modal** | `380px` | `32px` | Vertically centered | Confident focal form; `320px` feels cramped on 1440px+ |
+| **Settings / Preferences** | `720px` | `36px` | `clamp(32px, 5vh, 56px)` | Scannable label-left / control-right rows |
+| **Check-in Sheet** | `800px` | `36px` | `clamp(32px, 5vh, 56px)` | Clean single-column task rows & focused action rhythm |
+| **Notes / Search / Dictionary** | `860px` | `36px` | `clamp(32px, 5vh, 56px)` | Fits 3-col cards, 2-col lookup grids, & `16px` long-form Markdown |
+| **Time-Horizon Review Studio** | `1000px` | `36px` | `clamp(32px, 5vh, 56px)` | Fits `月历` (full month + right live detail) & `全年` (`15px` heatmap + 2-col trends) above the fold |
+| **2-Col Docs / Curriculum Studio** | `1040px` | `36px` | `clamp(32px, 5vh, 56px)` | Fits `288px` sticky tree rail + `40px` gap + spacious reading sheet |
+| **Mobile (`<= 820px`)** | `calc(100% - 32px)` | `16px` | `20px` | Full width with crisp 16px edge margins |
+
+---
+
+## 2. Calibrated Type & Control Scale (Desktop vs. Mobile)
+
+| Element | Desktop (`> 820px`) | Mobile (`<= 820px`) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Page H1** | `28px`, weight `700`, `-0.03em` | `24px`, weight `700` | Tight display tracking feels native |
+| **Document Title H1** | `30px`, weight `700`, `-0.025em` | `24px` | Bear / Notion reading comfort |
+| **Section / Course H2** | `18–24px`, weight `650–700` | `18–20px` | Clear step down from H1 |
+| **Base Body** | `14.5px`, line-height `1.62` | `14.5px` | `12–13px` body looks miniature on desktop |
+| **Long-Form Markdown** | `16px` default (`14–22px` user stepper), `lh 1.9` | `15–16px` | Essential for 2,000–5,000 char notes |
+| **Secondary / Helper** | `13px` (`--ink-2` / `--ink-3`) | `12.5–13px` | Never drop important text below `12px` |
+| **Sidebar Width & Row** | `236px ↔ 60px` floating morphing island (`40px` row, `14px` text) or flush rail | Hidden (top bar `54px` + bottom dock `48px` items) | GPU-fixed island + shared spring tooltip in rail mode (see `floating-morph-sidebar.md`) |
+| **Primary / Outline Button** | `36–38px` height, `13.5px` font, `8px` radius | `38–42px` height | Auth CTA: `44px` height |
+| **Input / Stepper** | `38–40px` height (`48px` hero search, `44px` auth) | `42–44px` height | Stepper width `136px` desktop (`124px` mobile) |
+| **Hero / Calendar / Picker Icons** | Hero `56–64px`, Picker `54px`, Calendar `50px`, Detail `44px` | Calendar `36px`, Hero `52–56px` | Scale visual landmarks proportionally with canvas |
+| **Stat Numerals (2-Line Pairs)** | Label `12px` over Value `20–22px` (`650`, tabular) | Label `12px` over `18px` | Replaces noisy KPI boxes completely |
+
+---
+
+## 3. Six Ready-to-Use Borderless Layout Archetypes
+
+### Archetype 1: Collapsible Sidebar + Single-Column Action Sheet (Things 3 × Moon Diary)
+- **Header**: Left `56px` interactive status/mood icon + H1 + inline subtitle/mood caption; Right custom sleek date pill (`< 2026.12.28 >`, raw `<input type="date">` overlaid at `opacity: 0` to hide ugly native calendar icons).
+- **Progress Hairline**: `2px` animated monochrome completion bar spanning full column width directly under header.
+- **Task Rows**: `68px` generous vertical rows separated solely by `1px solid var(--border-row)`. Include `18px` circular completion rings that spring-fill monochrome when target met, `136px` steppers, and quiet quick-increment chips (`+10`) that disappear once target is reached.
+- **Settlement Footer**: Grounded bottom bar (`28px` bold total score with expandable detail drawer on left; Save/Draft buttons on right). On mobile (`<= 820px`), lifts into a translucent floating bar cleanly above the bottom dock (guarded by `useIsPresent()` so it vanishes immediately on route change).
+
+### Archetype 2: Time-Horizon Split Review Studio (`月历` | `全年` — `1000px`)
+When an app pairs **large expressive monthly cells** (e.g., `46px` animated mood moons) with an **annual 52-week heatmap**, **NEVER stack both vertically in one scroll column** (doing so chops the 5-row calendar in half at day ~19 and hides clicked day details below the fold), and **NEVER rotate a 52-week heatmap vertically** (`7.4:1` skinny strip breaks left-to-right time reading and laptop/mobile proportions).
+
+Instead, split cleanly by **time horizon** on a single consistent `1000px` outer measure (so the top header and `月历 | 全年` segmented switcher stay pixel-locked with zero horizontal jump):
+- **Tab 1 — `月历` (Default, 100% Above the Fold)**:
+  - Desktop (`> 980px`): `grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr); gap: 40px;` separated by a `1px` vertical hairline.
+  - **Left column**: `YYYY.MM < >` + contextual `"回到本月"` + whisper 1-line monthly summary (`本月 10 天 · 均分 68.1`), followed by the complete 5–6 row `46px` expressive calendar grid (`y <= ~690px` — zero cut-off on `900p` & `1080p`!) and a flow-anchored `+ Today` (or empty-month `"查看最近记录（X月）→"`) capsule beneath.
+  - **Right column (`position: sticky; top: 28px;`)**: Live Selected Day Detail (`46px` interactive mood icon, date title, `< >` day steppers, 3-column tabular metrics with explicit `.denom` class, collapsible notes, and AI review) — clicking any calendar cell updates beside your eyes with **zero scrolling**.
+  - Narrow desktop (`<= 980px`) & Mobile: Gracefully stacks into a clean single column with a top hairline divider.
+- **Tab 2 — `全年` (Macro Annual View, 100% Above the Fold)**:
+  - **Top**: Equal-width 5-column annual macro stat strip (`border-block: 1px solid var(--border)`, `24px` bold tabular values).
+  - **Middle (Hero)**: Flush-left 52-week heatmap (`15px` crisp squares across `1000px`, no redundant left weekday gutter, clickable month labels `[12月]` above, left quiet hint + right 5-stop legend `少 □ ■ ■ ■ ■ 多`). Clicking ANY day cell or month label jumps smoothly into `月历` with that exact month & day selected.
+  - **Bottom**: Side-by-side 2-column trend charts (`每周日均分` + `近一年累计积分`, stacking at `<= 980px`). Total height fits cleanly inside `~760px` (100% above the fold on `900p` & `1080p`!).
+  - **No Double-Heatmap Noise**: Never render a 28-day dot sparkline beneath a full-year heatmap.
+
+### Archetype 3: Two-Tone Card + Guide-Line Tree Home (Notion × Bear)
+- **Single-Row Filter & Search Bar**: Topic filter pills on left; right side holds a compact search box (`204px`, smoothly expanding to `248px` on focus) + archive toggle + primary `+ 新建` button. Never stretch a giant empty search box across 860px.
+- **Recent Highlights (3-Column Grid)**: Two-tone cards (`56px` tinted top cover `--bg-card-top`, `28px` floating icon badge overlapping the seam, crisp title, **1-line stripped-Markdown excerpt**, bottom `date` + muted `topic` row).
+- **Collapsible Folder Tree**: `40px` folder rows with quiet item count and hover-only `+` button; child rows (`38px`) nested beside a `1px` vertical guide line (`border-left: 1px solid var(--border-row)`).
+- **Long-Form Reader & Editor**: Clean borderless document (`30px` title, `16px` body with font-size stepper `14–22px`, `Ctrl/Cmd + S` save, and **sticky bottom translucent save footer** with character count so editing 3,000+ chars never requires scrolling to the bottom to save).
+
+### Archetype 4: Sticky Collapsible Tree + Editorial Detail Studio (Linear / Notion Docs — 1040px)
+- **When to use**: Whenever a module has >6–8 categories or >30 ordered items (courses, docs, wikis, multi-stage roadmaps).
+- **Desktop (`> 820px`)**: `grid-template-columns: 288px minmax(0, 1fr); gap: 40px;`.
+  - Left rail: `position: sticky; top: 28px; max-height: calc(100svh - 110px); overflow-y: auto; border-right: 1px solid var(--border);`. Collapsible stage groups with `done/total` ratios and `1px` branch lines; auto-expands active stage while letting users peek at any other stage.
+  - Right pane: Spacious editorial sheet + quiet `"回到当前"` jump chip in page header when browsing elsewhere + **2-column Prev / Next pager cards** at bottom.
+- **Mobile (`<= 820px`)**: Swap tree rail for a hidden-scrollbar horizontal pill strip (auto-scrolling active pill to center via `scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })`) + list ↔ detail drill-down with explicit back button.
+
+### Archetype 5: Search-First 2-Column Studio + Keyboard Flashcards (Raycast × Anki — 860px)
+- **Hero Search**: `48px` rounded input with subtle `/` keyboard shortcut hint inside (hides while typing) and instant suggestion popover.
+- **Recent / Browse Grid**: Use a clean **2-column grid** (`grid-template-columns: repeat(2, minmax(0, 1fr))`) on desktop (`> 640px`) instead of a sparse single column leaving 60% horizontal void.
+- **Flashcard / Practice Mode**: Large centered display word (`44px`), `Space/Enter` to reveal, `1–4` rating buttons with quiet muted keycaps (`<kbd>`).
+
+### Archetype 6: Calm Centered Auth Screen (`380px`)
+- Centered vertically with `64px` signature emblem, `28px` wordmark, 1-line quiet subtitle (`13.5px` `--ink-3`), `44px` inputs with inline password visibility toggle, full-width monochrome `44px` primary submit button, and top-right pure-icon theme toggle.
+
+---
+
+## 4. Non-Negotiable CSS Structural Defenses
+
+1. **Grid Blowout Protection (Tables & Code Blocks)**: Every single-column or split grid containing Markdown, `<pre>`, or `<table>` MUST specify:
+   ```css
+   .doc-page { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+   .doc-body { min-width: 0; max-width: 100%; }
+   .doc-body table { display: block; width: max-content; max-width: 100%; overflow-x: auto; }
+   ```
+   Without `minmax(0, 1fr)`, a `780px` table at `980px` viewport silently widens the grid track and clips top-right toolbar buttons!
+2. **Mobile Dock Stability**: Render mobile bottom navigation as a clean semantic 5-column CSS grid. If adding a spring-sliding active background, use Motion `<LayoutGroup>` + `layoutId="mobile-dock-pill"` inside the active link (`position: relative; isolation: isolate;`) — NEVER attach a `ResizeObserver` + `offsetLeft` sliding indicator to a container that toggles `display: none` ↔ `display: grid` across breakpoints.
+3. **Specificity Protection for Responsive Hide/Show**: Never rely on an un-scoped utility class `.back-btn { display: none; }` when another utility class (`.text-button { display: inline-flex; }`) is declared later in the bundle. Scope responsive toggles specifically (e.g., `.detail-pane .back-btn { display: none; }`).
+
+---
+
+<!-- SOURCE: references/floating-morph-sidebar.md -->
+
+# Floating Morphing Sidebar & Brand-Native Micro-Instruments
+
+Blueprint for building a **120fps-grade floating rounded sidebar (`236px ↔ 60px`)** inspired by Linear, Apple native rails, and Quay — adapted cleanly for calm monochrome studios without gimmicky frosted-glass clutter.
+
+---
+
+## 1. GPU-Decoupled Geometry & Zero-Reflow Isolation
+
+Never animate `width` on a `position: sticky` / normal-flow flex sibling when the adjacent workspace contains heavy SVG heatmaps, charts, or long Markdown documents — doing so forces full-document layout and React `ResizeObserver` churn on every animation frame.
+
+Instead, **decouple the morphing shell from document flow**:
+
+```css
+/* Desktop (> 820px): Independent Fixed Floating Island */
+.ms-wrap {
+  position: fixed;
+  top: 14px;
+  bottom: 14px;
+  left: 14px;
+  z-index: 30;
+  display: flex;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ms-shell {
+  position: relative;
+  height: 100%;
+  flex: none;
+  isolation: isolate;
+  pointer-events: auto;
+  contain: layout style;
+  will-change: width, border-radius;
+}
+
+/* Main Stage shifts smoothly via CSS while sidebar runs its own independent spring */
+.app-frame.app-authenticated .app-stage {
+  padding-left: var(--ms-stage-offset, 250px); /* 14px margin + 236px shell */
+  transition: padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-frame.app-authenticated[data-sidebar="collapsed"] .app-stage {
+  --ms-stage-offset: 74px; /* 14px margin + 60px pill rail */
+}
+
+/* Mobile (<= 820px): Hide floating sidebar and preserve native 5-tab bottom dock */
+@media (max-width: 820px) {
+  .ms-wrap { display: none; }
+  .app-frame.app-authenticated .app-stage { padding-left: 0; transition: none; }
+}
+```
+
+### Calibrated Dimensions & Spring Parameters
+- **Expanded**: `width: 236px`, `borderRadius: 20px`
+- **Collapsed**: `width: 60px`, `borderRadius: 30px` (full vertical pill)
+- **Shell Spring**: `{ type: 'spring', stiffness: 380, damping: 30, mass: 0.9 }` ($\zeta \approx 0.81$ — instant frame-0 takeoff, silky deceleration, zero jelly wobble)
+- **Active Pill (`layoutId`) Spring**: `{ type: 'spring', stiffness: 520, damping: 36, mass: 0.85 }`
+- **Shared Tooltip Track Spring**: `{ type: 'spring', stiffness: 680, damping: 42, mass: 0.85 }`
+- **Footer Utility FLIP Spring**: `{ type: 'spring', stiffness: 440, damping: 34, mass: 0.88 }`
+- **Row Press Tap Spring**: `whileTap={{ scale: 0.972 }}` (`stiffness: 560, damping: 34, mass: 0.8`)
+
+---
+
+## 2. The Locked Icon Axis (`0.0px` Horizontal Drift)
+
+Every icon in the rail — brand mark, primary navigation items, progress instrument, and collapsed utility icons — MUST stay pinned to the exact same vertical centerline (`14px wrap + 10px row margin + 20px half icon slot = 44.0px`):
+
+1. **Zero UA Button Padding**: Mixing `<a>` and `<button>` inside `.ms-row` causes `<button>` icons to shift `+6px` right due to browser default `padding: 1px 6px`. Always explicitly set `padding: 0;` on `.ms-row`.
+2. **Constant Row Height**: Keep `.ms-row` at a uniform `40px` in both expanded and collapsed states (`border-radius: 12px`) so CSS height/radius transitions never fight Motion's `layoutId` active pill.
+3. **Fixed-Width Curtain-Glide Copy**: Lock `.ms-nav-copy` and `.ms-orbit-copy` to their exact expanded measure (`width: 166px; flex: none;`). When the capsule sweeps closed, text and right-aligned counts stay rock-solid in world space and dissolve smoothly behind the sweeping edge (`opacity 0.075s, filter 0.085s blur(4px)` on collapse; `opacity 0.13s 0.03s, filter 0.14s 0.03s` on expand — never add an 80ms sluggish delay).
+4. **No Header/Footer DOM Teleporting**:
+   - **Header**: Keep `<BrandMark />` mounted in ONE persistent `.ms-row.ms-brand-row` (`aria-expanded={collapsed ? false : undefined}`). Position the right-side collapse button absolutely (`right: 12px`) and fade/scale it cleanly (`tabIndex={collapsed ? -1 : 0}`) when collapsed.
+   - **Footer**: Keep pure-icon utility controls (`ThemeToggle`, `Settings`, `LogOut`) continuously mounted with `layout="position"` inside `<LayoutGroup>`. On collapse, hide the profile avatar+name (`position: absolute; opacity: 0; filter: blur(4px); pointer-events: none;`) and switch the utility group to `flex-direction: column` — Motion FLIP glides each icon cleanly onto the `x = 44px` vertical rail.
+5. **Inset Capsule Focus Ring**: Override global `:focus-visible` inside `.ms-shell` so keyboard focus stays crisp inside the rounded edge:
+   ```css
+   .ms-shell :is(button, a):focus-visible {
+     outline: 1.5px solid var(--focus-ring);
+     outline-offset: -2px;
+   }
+   ```
+
+---
+
+## 3. Zero-Lag Shared Spring Tooltip (Collapsed Rail Only)
+
+Render ONE shared tooltip node per sidebar (`AnimatePresence`), never per-row static tooltips:
+- Measure label + hint + optional `<kbd>` shortcut chip synchronously via an invisible `.ms-tip-ruler` inside `useLayoutEffect([item.id, item.label, item.hint, item.kbd])` paired with `ResizeObserver`.
+- Track the hovered/focused row's vertical midpoint (`rect.top + rect.height / 2 - rootRect.top`) and sync via `ResizeObserver` on `.ms-shell` if layout changes.
+- Crossfade text cleanly with a max-2-layer `BlurSwap` component so rapid pointer sweeps never pile up DOM nodes.
+- Surface quiet live context plus discoverable shortcut keycaps (e.g., `回顾 · 13 天打卡 [2]`, `Sylvaren · 展开侧栏 [[]`).
+- Support keyboard roving focus (`ArrowUp`, `ArrowDown`, `Home`, `End`, `Escape` clears tooltip) inside `.ms-shell`.
+
+---
+
+## 4. Brand-Cohesive Micro-Instrument Pattern (Replacing Generic 2px Bars)
+
+Never drop a perfunctory `2.5px` gray horizontal bar at the bottom of a crafted sidebar. Instead, design a **single persistent micro-instrument** that expresses real live progress using the app's visual language and survives `236px ↔ 60px` morphing with zero unmount:
+
+### Reference Pattern: `LunarOrbitDial` (Celestial Horology Instrument)
+- **Locked `40px` Left Slot (`32×32` SVG, always visible in both modes)**:
+  - Whisper 12-tick astrolabe ring (`stroke-dasharray`) + subtle hairline orbital track.
+  - Spring-animated accent gradient arc (`<motion.circle pathLength={visualRatio} />` rotated `-90°` to start at 12 o'clock).
+  - Live trigonometrically placed luminous orbiting star-node at `(cx + r·cos θ, cy + r·sin θ)`. **Tip**: translate `<motion.g animate={{ x, y }}>` and animate inner circle `r` on hover rather than `<g>` `scale` so SVG `transform-origin` never drifts!
+  - Inner miniature core emblem (e.g., crescent moon) encoding a second real-time signal (lit accent when today's check-in is complete; calm muted ink when pending).
+- **Expanded Fixed-Width Copy Layer (`166px`, blur-dissolves cleanly on collapse)**:
+  - **Top line**: Interactive `BlurSwap` label (at rest `学习星轨`, on hover `继续 Day N`) + masked monospace `RollingNumber` (`width: 1ch` per digit column) with `/Total`.
+  - **Bottom line**: Real multi-stage constellation dot strip (1 node per actual stage — completed stages glow accent, active stage stretches into a `9px × 4.5px` haloed pill, upcoming stages remain whisper monochrome).
+- **Collapsed Mode**: The exact `32px` dial remains centered on `x = 44px` like a watch complication; hovering glides the shared tooltip to show full telemetry (`学习星轨 · 15/153 (9.8%) · 今日已亮 [4]`).
+- **Dual-Theme Calibration**: Pair glowing starlight gold on dark matte (`#FFECAF → #E6B958`) with burnished honey-brass on warm paper (`#DFB15B → #B17C24`) so contrast and jewelry-like refinement hold in both themes.
+
+---
+
+<!-- SOURCE: references/motion-and-interaction.md -->
+
+# Physics Motion, Micro-Interactions & IME-Safe Ergonomics
+
+**Guiding Principle**: Stationary UI stays 100% calm and identical to a crisp editorial sheet; motion reveals craftsmanship only when you touch, hover, or navigate. Never add bouncy jelly overshoot, linear robotic transitions, or decorative loops.
+
+---
+
+## 1. Unified Timing & Spring Parameters
+
+Works seamlessly across **Web (`motion/react`, CSS, WAAPI)** and **Desktop (JavaFX `AnimationTimer`, SwiftUI, Flutter)**:
+
+| Category | Physics / Easing | Duration / Settling | Use Cases |
+| :--- | :--- | :--- | :--- |
+| **Standard CSS Transition** | `cubic-bezier(0.22, 1, 0.36, 1)` | `110–140ms` | Color, background, border, opacity ONLY (never fight Motion `transform` springs) |
+| **Morphing Shell Spring** | `stiffness: 380, damping: 30, mass: 0.9` ($\zeta \approx 0.81$) | Instant takeoff, ~280ms settle | Floating sidebar `236px ↔ 60px`, panel morphs (avoid stiff $\zeta > 0.92$) |
+| **Responsive Tap & Active Pill** | `stiffness: 520, damping: 34–36, mass: 0.85` | Crisp settle | Sidebar active pill (`layoutId`), `whileTap={{ scale: 0.968 }}`, check pop, accordion chevrons |
+| **Shared Tooltip Track Spring** | `stiffness: 680, damping: 42, mass: 0.85` | Telepathic follow | Collapsed-rail single gliding tooltip & segmented control leading edge |
+| **Tactile Modal / Dialog Spring** | `stiffness: 460, damping: 32, mass: 0.88` | Snappy settle | Centered picker card, bottom sheet entrance (`y: 12 -> 0, scale: 0.96 -> 1`) |
+| **Desktop Physics Spring (JavaFX)** | `mass: 1, stiffness: 320, damping: 28` | Converge & stop | Sidebar collapse, interruptible layout transitions, magnetic return |
+| **Page / Tab Transition** | `ease: [0.22, 1, 0.36, 1]` | **Zero-wait Frame-0 mount** (`140–160ms`, `y: 5 -> 0` or `x: ±7 -> 0`) | Primary routes & sub-tabs — NEVER stall behind `AnimatePresence mode="wait"` exit pauses |
+| **Numeric & GPU Progress** | `stiffness: 360–420, damping: 30–34` | Natural settle | Odometer `RollingNumber`, GPU `scaleX` progress bars, SVG `pathLength` rings |
+
+> **Subpixel Sharpness Tip (Windows 100% DPI)**: Avoid `whileHover={{ y: -1 }}` on crisp text buttons — fractional vertical transforms blur CJK/Latin text on 1× displays. Keep hover crisp via subtle background/border contrast and reserve `transform` for tactile `whileTap={{ scale: 0.968 }}`.
+
+### Desktop Magnetic Interaction Bounds (Optional for Primary Desktop Actions)
+- **Sense radius**: `60–100px`
+- **Max displacement**: `4–8px` (reduce by ~70% on dense secondary buttons so clicking never feels slippery)
+- **Hover scale**: `1.02–1.05` | **Press scale**: `0.95–0.98`
+- **Critical rule**: Keep hit-testing bounds anchored on the un-translated parent container so rapid edge hover never causes jitter or residual offset after mouse-out.
+
+---
+
+## 2. Signature Micro-Interactions
+
+### A. Pure-Icon Simultaneous Cross-Rotating Theme Toggle
+- No text labels (`aria-label` + `title` only).
+- Wrap `<Sun />` ↔ `<Moon />` in a fixed `18×18` CSS Grid cell (`grid-area: 1 / 1`) with **`AnimatePresence mode="popLayout"`** (NEVER `mode="wait"`, which stalls 220ms before the incoming icon appears!):
+  - Enter: `{ opacity: 0, rotate: -72, scale: 0.55 }` → `{ opacity: 1, rotate: 0, scale: 1 }`
+  - Exit: `{ opacity: 0, rotate: 72, scale: 0.55 }` with spring `{ stiffness: 460, damping: 28, mass: 0.85 }`.
+
+### B. GPU Progress Bars, Spring Goal Rings & Odometer Counters
+- **Horizontal Progress Bars**: Render `<div role="progressbar">` with an inner `<motion.span>` animated via **`scaleX` (`transform-origin: left`)** — zero layout reflow, and bloom smoothly to accent gold on 100% completion.
+- **Things 3 Circular Goal Ring**: `18×18px` SVG ring animating `<motion.circle pathLength={clamped} />` (`stiffness: 420, damping: 32`). On `ratio >= 1`, swap to solid monochrome disc with spring-popping `<Check />` (`scale: 0.45 -> 1`).
+- **Odometer `RollingNumber`**: Vertical masked digit columns (`0–9` strip driven by `useSpring`) with **`width: 1ch`** so animated digits align identically with adjacent monospace suffixes (`/153`).
+- **Press-and-Hold `NumberStepper`**: Tight `±10px` vertical digit swap (`stiffness: 520, damping: 34`) plus pointer hold repeat (`340ms` initial delay → `65ms` repeat interval, cleared on `pointerup/leave/cancel/unmount`).
+- **Spring Accordion Chevrons**: Rotate a single `<ChevronRight />` (`0° ↔ 90°`) with `springs.responsive` paired with `AnimatePresence` height disclosure instead of abruptly swapping `<ChevronRight>`/`<ChevronDown>` icons.
+
+### C. Golden-Ratio Staggered Ambient Micro-Gestures (WAAPI)
+When rendering a grid of expressive icons (e.g., 12–31 monthly mood faces):
+1. **Stagger initial phase via golden ratio**: `const phase = ((sequence++) * 0.618033989) % 1; const delay = 450 + phase * 5200 + Math.random() * 160;` — guarantees adjacent grid cells never twitch in unison.
+2. **Scale displacement to icon size**: `const ratio = size / 52;` so small `36px` mobile icons stay subtle and `64px` hero icons stay balanced.
+3. **Emotion-appropriate cadence**: Energetic states rest `4–8s`; neutral/tired states rest `11–21s`; empty/unrecorded states are **always 100% motionless**.
+4. **Lifecycle hygiene**: Cancel animations cleanly on unmount, pause on `document.hidden` (`visibilitychange`), and skip entirely under `prefers-reduced-motion: reduce`.
+
+---
+
+## 3. Keyboard Ergonomics & Chinese IME Safety
+
+### Standard Keyboard Map (Linear / Raycast / Anki Grade)
+| Context | Shortcut | Action |
+| :--- | :--- | :--- |
+| **Global (authenticated)** | `1`–`5` | Switch primary navigation views |
+| **Global** | `,` | Open Settings |
+| **Global** | `[` | Collapse / expand desktop sidebar |
+| **Desktop Sidebar Rail** | `↑` / `↓` / `Home` / `End` | Rove focus across sidebar links & controls (`Escape` hides tooltip) |
+| **Icon / Mood Grid Picker** | `←` / `→` / `↑` / `↓` | Navigate 4×3 picker cells by keyboard (`Escape` closes) |
+| **Any Modal / Picker** | `Escape` | Close immediately (`stopPropagation()`) |
+| **Document / Note Editor** | `Ctrl/Cmd + S` | Save immediately (prevent browser Save-Page dialog) |
+| **Search / Notes / Dictionary** | `/` & `Escape` | `/` focuses search (`requestAnimationFrame` prevents stray `/`); 1st `Escape` clears query, 2nd `Escape` blurs to `#main-content` |
+| **Flashcard / Quiz Review** | `Space` / `Enter` | Reveal answer (when not focused inside spelling input) |
+| **Flashcard / Quiz Review** | `1` / `2` / `3` / `4` | Rate recall (`没记住` / `有点难` / `记得` / `熟练`) |
+
+### Non-Negotiable Chinese IME & Modal Guards
+Every keyboard shortcut listener MUST follow this exact guard sequence:
+
+```js
+function onKeyDown(event) {
+  // 1. Chinese / Japanese / Korean IME composition guard (Pinyin candidates!)
+  if (event.isComposing || event.nativeEvent?.isComposing || event.keyCode === 229) return
+
+  // 2. Ignore modifier combos (unless explicitly handling Ctrl/Cmd+S)
+  if (event.metaKey || event.ctrlKey || event.altKey) return
+
+  // 3. Never hijack typing inside editable elements
+  if (event.target?.matches?.('input, textarea, select, [contenteditable]')) return
+
+  // 4. Pause global navigation while a modal dialog is genuinely open
+  if (document.querySelector('[role="dialog"], dialog[open]')) return
+}
+```
+
+### Search `/` & `<input type="search">` `Escape` Ergonomics
+1. **Prevent Stray `/` Insertion**: When focusing a search field from a global `/` listener, call `event.preventDefault()` and defer focus by one frame (`requestAnimationFrame(() => inputRef.current?.focus())`) so Chromium never routes the `/` text event into the newly focused box.
+2. **Two-Stage `Escape` Clear → Blur**: Native `<input type="search">` intercepts `Escape` to run its own clear action and keeps focus locked. Always call `event.preventDefault(); event.stopPropagation();` — if non-empty, clear query; if already empty, call `event.currentTarget.blur()` and return focus to `#main-content` (`{ preventScroll: true }`) so global shortcuts (`1–5`, `[`) resume immediately.
+
+### Frame-0 Dialog Clearance Pattern
+When animating a modal out with `AnimatePresence`, extract an inner dialog component and bind `role` to `useIsPresent()`:
+```jsx
+function ModalSurface({ ... }) {
+  const isPresent = useIsPresent()
+  return (
+    <motion.div
+      role={isPresent ? 'dialog' : undefined}
+      aria-modal={isPresent ? 'true' : undefined}
+      ...
+    />
+  )
+}
+```
+Why: Without this, the exiting scrim keeps `role="dialog"` in the DOM for `160ms`, silently swallowing immediate post-close shortcuts like pressing `2` right after picking an item.
+
+### Reduced Motion Baseline
+Always wrap app roots in `<MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>` and pair with:
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+---
+
+<!-- SOURCE: references/anti-ai-redlines.md -->
+
+# Anti-AI Visual Redlines & Regression Guardrails
+
+Run every design and every screenshot review against these **28 veto-level redlines**. If any item triggers, fix it immediately before showing the user.
+
+---
+
+## Visual & Aesthetic Redlines (1–12)
+
+1. **NO Concentric Card-in-Tray Boxes**: Never wrap content in a gray tray containing white cards containing gray sub-cards. Place content directly on `#121212` / `#F9F8F6` using `1px` whisper `rgba` hairlines and whitespace.
+2. **NO Generic 4/5-Box KPI Walls**: Never create rows of identical bordered metric cards with icons, sparklines, and "+12% vs last week" deltas for personal tools. Use clean 2-line borderless typographic stat pairs.
+3. **NO Accent Color Spam**: Never paint category badges, item counts, tabs, focus borders, and CTA buttons in bright yellow, violet, or electric blue. Enforce 95% monochrome; save accent strictly for ≤5% meaningful visual focal points.
+4. **NO Half-Imitated Palettes**: Never mix cool Tailwind grays (`#1e293b`, `#64748b`, `#f8fafc`) onto warm paper (`#F9F8F6`) or pure dark (`#121212`). Warm paper requires warm neutral grays (`#2C2C2A`, `#76736E`, `#EFECE8`); dark canvas requires pure neutral charcoal (`#121212`, `#171717`, `#1F1F1F`).
+5. **NO Copy-Pasted Dark Illustrations on Light Backgrounds**: Light mode illustrations/icons MUST have a dedicated warmer/deeper palette and subtle rim outline so they belong to the paper.
+6. **NO Multi-Row Pill Walls**: When categories exceed ~6–7 items (e.g., 13 stages), NEVER wrap them into 3–4 noisy pill rows above the workspace. Collapse them into a sticky left tree rail on desktop and a hidden-scrollbar horizontal strip on mobile.
+7. **NO Redundant Chrome**: Eliminate top SaaS breadcrumb bars, duplicate page titles inside sidebars, "Quick Actions" banners, or repeated "Recent / Active" sidebar trees when a clean 5-item primary nav already exists.
+8. **NO Verbose AI Explanatory Copy**: Cut sentences like *"在这里您可以高效地管理您的每日学习打卡进度与心得体会"*. Keep UI text crisp, human, and scannable (1–4 words for labels, 0 filler descriptions).
+9. **NO Text Labels on Pure-Icon Theme Toggles or Visual Pickers**: Theme switcher is pure rotating Sun ↔ Crescent icon (`aria-label`/`title` for accessibility only). Icon/emoji pickers have zero text labels under icons (show hovered item name cleanly in the dialog header).
+10. **NO Miniature Floating Desktop Layouts**: Never drop a `720px` container with `12px` body text and `30px` buttons into a `1440px–1920px` browser window. Calibrate measure (`800 / 860 / 1040px`) and scale (`14.5px` body, `28px` H1, `36–38px` controls).
+11. **NO Giant Empty Full-Width Search Bars**: In list/notes pages, keep search compact (`200–250px`) inline with filter controls rather than an awkward `860px`-wide empty strip.
+12. **NO Raw Ugly Browser Form Chrome**: Hide harsh native `<input type="date">` icons inside custom sleek date pills (`opacity: 0` overlay) and style `<select>` consistently with hairline borders and custom padding.
+
+---
+
+## Layout, Motion & Interaction Redlines (13–20)
+
+13. **NO Fixed Floating Pills Overlapping Content**: Never pin a `position: fixed; bottom: 24px` button over the center of a scrollable page where it collides with detail sections below. Anchor action capsules cleanly in document flow beneath their parent stage (or hide on mobile where the bottom dock owns primary navigation).
+14. **NO Wide Table / Code-Block Grid Blowout**: Always set `grid-template-columns: minmax(0, 1fr); min-width: 0;` on document containers and `overflow-x: auto` on `<table>` and `<pre>` — verify at `980×800` narrow desktop!
+15. **NO Mixed CJK Inside `.mono` Fonts**: Never apply monospace font families to mixed Chinese+number strings (`近 28 天趋势`, `41,434 词条`). Wrap only digits in `.mono` or use `font-variant-numeric: tabular-nums`.
+16. **NO Sluggish Route Exit Blank Flashes**: Keep page/tab exit animations ≤80–100ms (`ease-out`, opacity only or tiny 4–6px shift). Never use slow springs on `AnimatePresence mode="wait"` exits or route switches feel broken/laggy.
+17. **NO Stale Portal Bars After Route Change**: Guard fixed mobile floating bars with `useIsPresent()` so they unmount/hide immediately when navigating away.
+18. **NO Modal Exit Blocking Shortcuts**: Remove `role="dialog"` on frame 0 when closing (`useIsPresent()`) so keyboard shortcuts (`1–5`, `[`, `Esc`) work instantaneously with zero dead window.
+19. **NO Chinese IME Shortcut Collisions**: Every `keydown` handler (`1–5`, `/`, `[`, `Ctrl+S`, `Space`, `Enter`) MUST check `!event.isComposing && event.keyCode !== 229` and ignore active inputs/textareas so Pinyin candidate selection is never hijacked.
+20. **NO Empty-State Dead Ends When Historical Data Exists**: If a calendar/feed opens on an empty current period while past records exist, provide a single quiet one-click jump (`查看最近记录（X月）→`) and a `"回到本月"` / `"回到当前"` anchor when browsing history.
+21. **NO Redundant Double-Heatmaps or Left-Indented Pegboard Heatmaps**: Never render a 28-day dot sparkline beneath a 52-week heatmap; omit the `20px` left weekday gutter so the matrix aligns flush left; put clickable month labels above the grid; deepen empty cells (`#1B1B1B` dark) and cap visual legends at 5 clean stops.
+22. **NO Broad Descendant Selectors Overriding Animated Numbers**: Never style denominators with generic `dd span` when primary values render via `<AnimatedNumber>` (`<span>`) — always target an explicit class like `.day-detail-denom` and verify a **populated** detail state (not only an empty state) in visual QA!
+23. **NO Flex-Flow Width Reflow or Unmount Teleporting on Morphing Sidebars**: Never animate `width` on an in-flow flex sidebar next to heavy SVG heatmaps, and never conditionally unmount/remount header or footer DOM nodes on collapse/expand. Isolate the shell in `position: fixed` (`contain: layout style`), `memo()` heavy SVG grids with guarded `ResizeObserver`, fix expanded `.copy` width for curtain-glide blur dissolve, keep the brand mark mounted in one node, and FLIP-glide footer icons via `layout="position"`.
+24. **NO Generic 2px Horizontal Bars for Hero Sidebar Progress**: Never drop a lazy `2.5px` line at the bottom of a crafted sidebar. Build a domain-native, zero-unmount micro-instrument (e.g., `32px` orbital dial + multi-stage constellation strip + `1ch` rolling digits) that collapses cleanly into a rail jewel with rich tooltip context.
+25. **NO Single-Column Overstuffing of Annual Heatmap + Large-Icon Calendar (and NO Vertical 52-Week Heatmaps)**: Never stack a 52-week heatmap directly above a 5-row `46px` expressive calendar (chops the calendar in half and buries day detail below the fold), and never rotate a 52-week heatmap vertically (`7.4:1` noodle breaks left-to-right time reading). Split by time horizon into above-the-fold `月历` (left full month + right sticky live detail) and above-the-fold `全年` (5 KPIs + `15px` heatmap + 2-col trends).
+26. **NO `<a>` vs `<button>` Padding Axis Drift or Clipped Focus Rings in Floating Rails**: Always explicitly set `padding: 0;` on `.ms-row` so `<button>` UA horizontal padding never shifts rail icons `+6px` right of `<a>` links, and use inset `:focus-visible { outline-offset: -2px; }` inside rounded floating capsules.
+27. **NO Chromium `<select>` Double-Arrows**: Always style custom `<select>` controls with `-webkit-appearance: none; -moz-appearance: none; appearance: none;`, `select::-ms-expand { display: none; }`, and `select::picker-icon { display: none; }` — and never clobber custom chevron `background-image` with `background:` shorthand in feature CSS (use `background-color:`).
+28. **NO `mode="wait"` Route/Theme Lag or Broad SVG Selectors Overriding Status Accents**: Never stall route switches or theme icon swaps behind `AnimatePresence mode="wait"` (use Frame-0 mount on `TransitionView` and `mode="popLayout"` on rotating icons). Never let broad `.btn svg { color }` rules swallow nested accent status checks, and animate SVG circle `r` rather than `<g>` `scale` on translated coordinates to avoid `transform-origin` drift.
+
+---
+
+<!-- SOURCE: references/cold-start-and-qa.md -->
+
+# Cold-Start Kickoff, Agent Briefing, Multi-Viewport QA & Safe Rollout
+
+Use this playbook to launch a brand-new UI from zero, direct a collaborator agent (like Codex), run visual QA, and ship cleanly to production without breaking live data.
+
+---
+
+## 1. Five-Minute Cold-Start Blueprint (Greenfield Projects)
+
+Before creating components or CSS on a new project, lock these 6 decisions in writing:
+
+1. **Primary Canvas & Theme Pair**: Default to **Moon Diary Dark (`#121212`) + Notion Paper Light (`#F9F8F6`)** with pure-icon rotating Sun ↔ Crescent toggle (respecting `prefers-color-scheme` on first load, persisting choice in `localStorage`).
+2. **Single Reserved Accent Slot (≤5%)**: Name the exact 1–3 elements allowed to carry accent color (e.g., mood icons, today ring, heatmap/sparkline). Everything else — primary CTA, sidebar active pill, badges, focus states — stays monochrome.
+3. **Navigation Spine**: ≤5 top-level views inside a `236px ↔ 60px` GPU-fixed floating morphing island (`1–5`, `,`, `[` shortcuts, shared rail tooltip with `<kbd>` chips, bespoke progress micro-instrument) + `54px` mobile topbar & 5-tab semantic mobile bottom dock. No redundant breadcrumb bar.
+4. **Per-Page Measure Assignment**: Assign each route its exact desktop column width (`380` / `720` / `800` / `860` / `1000` / `1040px`) and pick its layout archetype from [proportions-and-layouts.md](./proportions-and-layouts.md).
+5. **Real-World Data Envelope**: Define realistic max title length, long body text length (2,000–3,000+ chars with Markdown tables & code blocks), high item count (50–200 items), and empty/sparse period behavior so layouts never break when real content arrives.
+6. **Signature Craft Moment**: Pick 1–2 genuine tactile details (e.g., Things 3 goal rings, 12-mood living icons from `resources/moons-v4.json`, interactive 28-day dot-matrix sparkline, sticky blurred editor footer, or keyboard flashcards) instead of cluttering every screen.
+
+---
+
+## 2. Objective Briefing Template for Delegating to Codex / Another Agent
+
+When delegating visual implementation or polish to another coding agent (who may live in a different directory/environment):
+- **State exact requirements, reference aesthetics, tokens, and objective acceptance bars** — do NOT micromanage *how* the agent reads files or researches.
+- Keep tone objective, crisp, and testable:
+
+```markdown
+### 目标与视觉基准
+请按以下极简高质感桌面/Web 规范完成/精修界面（参考 Notion、Things 3、Linear、月亮日记的克制美学，杜绝 AI 仪表盘套娃卡片与高饱和标签滥用）：
+
+### 关键规格（硬性约束）
+1. **双主题色阶**：暗夜画布 `#121212` / 侧栏 `#171717` / 卡片 `#1F1F1F`；浅色 Notion 暖白画布 `#F9F8F6` / 侧栏 `#F3F2EF` / 卡片 `#FFFFFF`。95% 保持单色克制，强调色仅用于 <明确指定 1–3 处>。主题切换使用纯图标旋转按钮，不附带文字标签。
+2. **桌面比例**：正文 `14.5px`，H1 `28px (-0.03em)`，主控件 `36–38px`；按页面密度分配列宽（表单/日历 `800px`、笔记/检索 `860px`、双栏文档 `1040px`、设置 `720px`、登录 `380px`）。
+3. **布局与防溢出**：无外层托盘套内层卡片；超过 8 个分类时桌面端改用左侧吸顶可折叠目录树（`288px`），严禁 3 行胶囊墙；长文阅读区锁定 `grid-template-columns: minmax(0, 1fr); min-width: 0;` 防止宽表格撑破布局。
+4. **交互与中文输入法**：克制阻尼弹簧反馈（`stiffness 320–420, damping 28–32`），所有快捷键必须校验 `!isComposing && keyCode !== 229` 并避让输入框。
+
+### 客观验收标准
+- 零编译警告、零控制台报错、零失败网络请求、零硬编码内联样式（如适用）。
+- 提供 `1440×900`（暗/亮双主题）、`1280×800`、`980×800`（宽表格检查）与 `390×844`（移动端零横向溢出）实机渲染截图。
+- 原有业务功能与持久化数据 100% 保留。
+```
+
+---
+
+## 3. Mandatory 4-Viewport × Dual-Theme Visual QA Matrix
+
+Never declare a UI "done" after `npm run build` succeeds. Always seed an **isolated preview database** (with realistic long Markdown + tables + code blocks + multi-month sparse records) and verify every box:
+
+| Viewport | Theme | Must-Pass Visual & Interactive Checks |
+| :--- | :--- | :--- |
+| **`1440×900`** | Dark (`#121212`) | Proportions feel grounded; 95% monochrome check; collapsed rail icon axis spread `< 0.5px` across all `<a>` & `<button>` items (`0px` BrandMark morph drift); both `月历` (all 31 days + live right detail) and `全年` (stats + heatmap + 2-col trends) fit 100% above the fold; `/` focus (no stray `/`) + 2-stage `Escape` clear→blur; zero overlapping floating pills |
+| **`1440×900`** | Light (`#F9F8F6`) | Warm paper contrast feels printed; dedicated light illustration & orbit brass palette; simultaneous cross-rotate theme toggle; custom `<select>` shows ONLY ONE chevron (no double arrow `▼ ⌄`); collapsed rail tooltip & inset focus ring stay crisp |
+| **`1280×800`** | Dark | Laptop viewport balance; `scrollWidth <= innerWidth`; 2-column studios (`1040px`) fit cleanly with `236px` sidebar |
+| **`980×800`** | Dark | Narrow desktop stress test: wide Markdown tables and `<pre>` blocks scroll horizontally INSIDE the document column without pushing or clipping top-right action buttons (`编辑 / 归档 / 删除`) |
+| **`390×844`** | Dark / Light | `scrollWidth <= innerWidth` on every route; mobile bottom dock active highlight aligns dead-center on active tab; modal pickers open as clean bottom sheets; horizontal stage pills auto-scroll active item into view |
+
+### Mandatory Screenshot Eye-Check (Second-Pass Polish Rule)
+Always open and visually inspect every captured PNG directly (never rely solely on automated pass/fail scripts). Specifically hunt for:
+- Mixed Chinese characters inside `.mono` font causing uneven spacing (and rolling digits using `1ch` width)
+- Raw browser date/select icons leaking through (specifically Chromium double-arrow `▼ ⌄` on `<select>`)
+- Off-axis `<button>` vs `<a>` icons or clipped `:focus-visible` rings in a `60px` collapsed rail
+- Large-icon calendar cut off mid-month below a stacked annual heatmap
+- Active nav pill drift/bleed across breakpoints
+- Top-right buttons clipped at narrow desktop width
+- Modal close blocking immediate keyboard shortcuts or `/` leaking a literal slash into search
+- Empty current period hiding existing historical data
+
+Fix **every** flaw in a dedicated second polish pass, rebuild, and capture confirmation screenshots before moving to release.
+
+---
+
+## 4. Production Release Safety Checklist (Zero-Data-Loss Deploy)
+
+When deploying a redesigned web app to a live Linux/ECS server with existing user data:
+
+1. **Cleanup Local Preview Artifacts**: Delete any temporary `output/redesign/preview.sqlite` and run a clean production build.
+2. **Exclude Runtime Data from Release Tarball**: Never bundle `node_modules/`, `data/*.sqlite`, `output/`, `.git/`, or local logs into the release archive.
+3. **Pre-Deploy Official Backup & Row Audit**:
+   - Trigger the server's official backup service (e.g., `systemctl start <app>-backup.service`) and confirm the fresh timestamped backup exists.
+   - Record `PRAGMA quick_check` (`ok`) and exact `COUNT(*)` for every table in the production SQLite DB before touching anything.
+4. **Atomic Versioned Release**:
+   - Inspect `/opt/<app>/current/data/` BEFORE staging so any static read-only runtime assets (e.g., `vocabulary.sqlite`) are explicitly copied alongside `node_modules/` into the new release.
+   - Extract into `/opt/<app>/releases/<UTC-timestamp>-<slug>/`, normalize ownership (`chown -R root:root`), and enforce `chmod 755` on directories + `chmod -R a+rX` so the unprivileged service user can read all assets cleanly.
+   - On Windows → WSL SSH deployments, strip CRLF before piping multi-line remote scripts (`tr -d '\r' | bash -s`) so `EOF` markers and trailing path arguments never break on `\r`.
+   - Reuse runtime dependencies (`node_modules/`, read-only dictionaries) cleanly without overwriting `/var/lib/<app>/` production DB or `/etc/<app>/` auth configs.
+   - Atomically switch symlink (`ln -sfn <new-release> /opt/<app>/current`), restart `systemd` service, and **preserve at least one known-good historical rollback release**.
+5. **Post-Deploy Parity & Live Browser Check**:
+   - Confirm `systemctl is-active <app>.service` == `active`.
+   - Confirm `PRAGMA quick_check` == `ok` and **100% identical row counts** across every DB table before vs after.
+   - Verify live `https://.../` in browser across Dark, Light, and `390×844` Mobile (HTTP 200 on all assets, 0 console errors, authentication boundary intact without signing in).
+

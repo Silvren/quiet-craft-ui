@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" fill="none" role="img" aria-label="Quiet Craft UI — Moon Diary Dark (#121212) and Notion Paper Light (#F9F8F6) dual-theme preview">
+  <defs>
+    <linearGradient id="darkOrbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFECAF" />
+      <stop offset="100%" stop-color="#E6B958" />
+    </linearGradient>
+    <linearGradient id="lightOrbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DFB15B" />
+      <stop offset="100%" stop-color="#B17C24" />
+    </linearGradient>
+    <linearGradient id="obsidianTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2E2D2A" />
+      <stop offset="100%" stop-color="#171716" />
+    </linearGradient>
+  </defs>
+
+  <!-- LEFT PANEL: Moon Diary Dark (#121212) -->
+  <g transform="translate(8, 8)">
+    <rect width="424" height="284" rx="18" fill="#121212" stroke="rgba(255,255,255,0.10)" />
+    <!-- Floating Morphing Pill Sidebar (#181817) -->
+    <rect x="14" y="14" width="44" height="256" rx="22" fill="#181817" stroke="rgba(255,255,255,0.09)" />
+    <!-- BrandMark Squircle -->
+    <rect x="25" y="25" width="22" height="22" rx="6.5" fill="url(#obsidianTile)" stroke="rgba(255,255,255,0.16)" stroke-width="0.8" />
+    <path d="M34.5 30.8 A5.8 5.8 0 1 0 41.2 37.5 A4.7 4.7 0 1 1 34.5 30.8 Z" fill="#FEDA7C" />
+    <circle cx="39.3" cy="32.4" r="1.2" fill="#FFF8E3" />
+    <!-- Nav Rail Icons -->
+    <line x1="26" y1="57" x2="46" y2="57" stroke="rgba(255,255,255,0.08)" />
+    <circle cx="36" cy="74" r="5" stroke="#8A8A8A" stroke-width="1.4" />
+    <rect x="22" y="88" width="28" height="28" rx="9" fill="#272726" stroke="rgba(255,255,255,0.06)" />
+    <rect x="31" y="97" width="10" height="10" rx="2" stroke="#F0F0F0" stroke-width="1.4" />
+    <rect x="31" y="126" width="10" height="10" rx="2" stroke="#8A8A8A" stroke-width="1.4" />
+    <circle cx="36" cy="154" r="4.8" stroke="#8A8A8A" stroke-width="1.4" />
+    <!-- Lunar Orbit Dial -->
+    <circle cx="36" cy="216" r="11" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-dasharray="1.5 4.2" />
+    <path d="M36 205 A11 11 0 0 1 46.2 212" stroke="url(#darkOrbit)" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="46.2" cy="212" r="2.2" fill="#FFF7DE" />
+    <path d="M35.2 212.8 A3.4 3.4 0 1 0 39.2 216.8 A2.8 2.8 0 1 1 35.2 212.8 Z" fill="#FEDA7C" />
+    <!-- Bottom Pure Theme Icon -->
+    <circle cx="36" cy="249" r="3.6" stroke="#8A8A8A" stroke-width="1.3" />
+
+    <!-- Main Borderless Canvas -->
+    <text x="78" y="39" fill="#F0F0F0" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.4">Moon Diary Dark</text>
+    <text x="78" y="56" fill="#8A8A8A" font-family="ui-monospace, Consolas, monospace" font-size="11">#121212 canvas · 95% monochrome</text>
+    <!-- Segmented Control -->
+    <rect x="330" y="24" width="76" height="24" rx="7" fill="#1E1E1E" />
+    <rect x="333" y="27" width="35" height="18" rx="5" fill="#272727" />
+    <text x="342" y="39.5" fill="#F0F0F0" font-family="ui-sans-serif, sans-serif" font-size="9.5" font-weight="600">月历</text>
+    <text x="378" y="39.5" fill="#8A8A8A" font-family="ui-sans-serif, sans-serif" font-size="9.5">全年</text>
+    <line x1="78" y1="70" x2="406" y2="70" stroke="rgba(255,255,255,0.08)" />
+
+    <!-- 2-Line Typographic Stats -->
+    <text x="78" y="88" fill="#8A8A8A" font-family="ui-sans-serif, sans-serif" font-size="9.5">SCORE</text>
+    <text x="78" y="108" fill="#F0F0F0" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700">902</text>
+    <text x="156" y="88" fill="#8A8A8A" font-family="ui-sans-serif, sans-serif" font-size="9.5">AVG</text>
+    <text x="156" y="108" fill="#F0F0F0" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700">69.4</text>
+    <text x="234" y="88" fill="#8A8A8A" font-family="ui-sans-serif, sans-serif" font-size="9.5">STREAK</text>
+    <text x="234" y="108" fill="#F0F0F0" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700">13d</text>
+    <text x="312" y="88" fill="#8A8A8A" font-family="ui-sans-serif, sans-serif" font-size="9.5">PEAK</text>
+    <text x="312" y="108" fill="#F0F0F0" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700">98</text>
+    <line x1="78" y1="122" x2="406" y2="122" stroke="rgba(255,255,255,0.08)" />
+
+    <!-- 5% Reserved Accent Strip: Heatmap Rhythm Preview -->
+    <g transform="translate(78, 138)">
+      <rect x="0" y="0" width="12" height="12" rx="2.5" fill="#1B1B1B" />
+      <rect x="16" y="0" width="12" height="12" rx="2.5" fill="#302B22" />
+      <rect x="32" y="0" width="12" height="12" rx="2.5" fill="#1B1B1B" />
+      <rect x="48" y="0" width="12" height="12" rx="2.5" fill="#6A5C3D" />
+      <rect x="64" y="0" width="12" height="12" rx="2.5" fill="#AD955B" />
+      <rect x="80" y="0" width="12" height="12" rx="2.5" fill="#FEDA7C" />
+      <rect x="96" y="0" width="12" height="12" rx="2.5" fill="#C4A964" />
+      <rect x="112" y="0" width="12" height="12" rx="2.5" fill="#1B1B1B" />
+      <rect x="128" y="0" width="12" height="12" rx="2.5" fill="#806F47" />
+      <rect x="144" y="0" width="12" height="12" rx="2.5" fill="#E9CA73" />
+      <rect x="160" y="0" width="12" height="12" rx="2.5" fill="#FEDA7C" />
+      <rect x="176" y="0" width="12" height="12" rx="2.5" fill="#554A34" />
+      <rect x="0" y="16" width="12" height="12" rx="2.5" fill="#41392B" />
+      <rect x="16" y="16" width="12" height="12" rx="2.5" fill="#1B1B1B" />
+      <rect x="32" y="16" width="12" height="12" rx="2.5" fill="#968251" />
+      <rect x="48" y="16" width="12" height="12" rx="2.5" fill="#D8BB6C" />
+      <rect x="64" y="16" width="12" height="12" rx="2.5" fill="#FEDA7C" />
+      <rect x="80" y="16" width="12" height="12" rx="2.5" fill="#806F47" />
+      <rect x="96" y="16" width="12" height="12" rx="2.5" fill="#1B1B1B" />
+      <rect x="112" y="16" width="12" height="12" rx="2.5" fill="#6A5C3D" />
+      <rect x="128" y="16" width="12" height="12" rx="2.5" fill="#F4D378" />
+      <rect x="144" y="16" width="12" height="12" rx="2.5" fill="#C4A964" />
+      <rect x="160" y="16" width="12" height="12" rx="2.5" fill="#302B22" />
+      <rect x="176" y="16" width="12" height="12" rx="2.5" fill="#FEDA7C" stroke="#F0F0F0" stroke-width="1.2" />
+      <!-- Mini Signature Moon -->
+      <circle cx="294" cy="14" r="17" fill="#FEDA7C" />
+      <circle cx="288.5" cy="12" r="1.6" fill="#121212" />
+      <circle cx="299.5" cy="12" r="1.6" fill="#121212" />
+      <path d="M291.2 15.8 Q294 18.6 296.8 15.8" stroke="#121212" stroke-width="1.7" stroke-linecap="round" />
+    </g>
+
+    <!-- Primary Monochrome CTA + Hairline -->
+    <rect x="78" y="186" width="88" height="28" rx="7" fill="#F0F0F0" />
+    <text x="98" y="203.5" fill="#121212" font-family="ui-sans-serif, sans-serif" font-size="10.5" font-weight="600">Primary CTA</text>
+    <rect x="174" y="186" width="82" height="28" rx="7" fill="none" stroke="rgba(255,255,255,0.12)" />
+    <text x="197" y="203.5" fill="#B3B3B3" font-family="ui-sans-serif, sans-serif" font-size="10.5">Secondary</text>
+
+    <!-- Palette Swatch Strip -->
+    <g transform="translate(78, 236)" font-family="ui-monospace, Consolas, monospace" font-size="9.5">
+      <rect x="0" y="0" width="58" height="24" rx="6" fill="#121212" stroke="rgba(255,255,255,0.14)" />
+      <text x="8" y="15.5" fill="#B3B3B3">#121212</text>
+      <rect x="66" y="0" width="58" height="24" rx="6" fill="#181817" stroke="rgba(255,255,255,0.14)" />
+      <text x="74" y="15.5" fill="#B3B3B3">#181817</text>
+      <rect x="132" y="0" width="58" height="24" rx="6" fill="#272727" stroke="rgba(255,255,255,0.10)" />
+      <text x="140" y="15.5" fill="#F0F0F0">#272727</text>
+      <rect x="198" y="0" width="58" height="24" rx="6" fill="#FEDA7C" />
+      <text x="206" y="15.5" fill="#121212" font-weight="600">#FEDA7C</text>
+      <rect x="264" y="0" width="60" height="24" rx="6" fill="#F0F0F0" />
+      <text x="273" y="15.5" fill="#121212" font-weight="600">#F0F0F0</text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: Notion Paper Light (#F9F8F6) -->
+  <g transform="translate(448, 8)">
+    <rect width="424" height="284" rx="18" fill="#F9F8F6" stroke="rgba(44,44,42,0.11)" />
+    <!-- Floating Morphing Pill Sidebar (#FDFCFA) -->
+    <rect x="14" y="14" width="44" height="256" rx="22" fill="#FDFCFA" stroke="rgba(44,44,42,0.09)" />
+    <!-- BrandMark Obsidian Squircle -->
+    <rect x="25" y="25" width="22" height="22" rx="6.5" fill="url(#obsidianTile)" />
+    <path d="M34.5 30.8 A5.8 5.8 0 1 0 41.2 37.5 A4.7 4.7 0 1 1 34.5 30.8 Z" fill="#FEDA7C" />
+    <circle cx="39.3" cy="32.4" r="1.2" fill="#FFF8E3" />
+    <!-- Nav Rail Icons -->
+    <line x1="26" y1="57" x2="46" y2="57" stroke="rgba(44,44,42,0.09)" />
+    <circle cx="36" cy="74" r="5" stroke="#8D8B86" stroke-width="1.4" />
+    <rect x="22" y="88" width="28" height="28" rx="9" fill="#EFECE7" stroke="rgba(44,44,42,0.05)" />
+    <rect x="31" y="97" width="10" height="10" rx="2" stroke="#2C2C2A" stroke-width="1.4" />
+    <rect x="31" y="126" width="10" height="10" rx="2" stroke="#8D8B86" stroke-width="1.4" />
+    <circle cx="36" cy="154" r="4.8" stroke="#8D8B86" stroke-width="1.4" />
+    <!-- Lunar Orbit Dial (Burnished Honey-Brass) -->
+    <circle cx="36" cy="216" r="11" stroke="rgba(44,44,42,0.13)" stroke-width="1.2" stroke-dasharray="1.5 4.2" />
+    <path d="M36 205 A11 11 0 0 1 46.2 212" stroke="url(#lightOrbit)" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="46.2" cy="212" r="2.2" fill="#986514" />
+    <path d="M35.2 212.8 A3.4 3.4 0 1 0 39.2 216.8 A2.8 2.8 0 1 1 35.2 212.8 Z" fill="#C68E2D" />
+    <!-- Bottom Pure Theme Icon -->
+    <path d="M35 245.5 A4 4 0 1 0 39.5 250 A3.2 3.2 0 1 1 35 245.5 Z" stroke="#76736E" stroke-width="1.3" />
+
+    <!-- Main Borderless Paper Canvas -->
+    <text x="78" y="39" fill="#2C2C2A" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.4">Notion Paper Light</text>
+    <text x="78" y="56" fill="#8D8B86" font-family="ui-monospace, Consolas, monospace" font-size="11">#F9F8F6 canvas · warm espresso ink</text>
+    <!-- Segmented Control -->
+    <rect x="330" y="24" width="76" height="24" rx="7" fill="#F0EFEC" />
+    <rect x="333" y="27" width="35" height="18" rx="5" fill="#FFFFFF" stroke="rgba(44,44,42,0.08)" />
+    <text x="342" y="39.5" fill="#2C2C2A" font-family="ui-sans-serif, sans-serif" font-size="9.5" font-weight="600">月历</text>
+    <text x="378" y="39.5" fill="#76736E" font-family="ui-sans-serif, sans-serif" font-size="9.5">全年</text>
+    <line x1="78" y1="70" x2="406" y2="70" stroke="rgba(44,44,42,0.085)" />
+
+    <!-- 2-Line Typographic Stats -->
+    <text x="78" y="88" fill="#8D8B86" font-family="ui-sans-serif, sans-serif" font-size="9.5">SCORE</text>
+    <text x="78" y="108" fill="#2C2C2A" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700">902</text>
+    <text x="156" y="88" fill="#8D8B86" font-family="ui-sans-serif, sans-serif" font-size="9.5">AVG</text>
+    <text x="156" y="108" fill="#2C2C2A" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700">69.4</text>
+    <text x="234" y="88" fill="#8D8B86" font-family="ui-sans-serif, sans-serif" font-size="9.5">STREAK</text>
+    <text x="234" y="108" fill="#2C2C2A" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700">13d</text>
+    <text x="312" y="88" fill="#8D8B86" font-family="ui-sans-serif, sans-serif" font-size="9.5">PEAK</text>
+    <text x="312" y="108" fill="#2C2C2A" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700">98</text>
+    <line x1="78" y1="122" x2="406" y2="122" stroke="rgba(44,44,42,0.085)" />
+
+    <!-- Warm Honey-to-Umber Heatmap Preview -->
+    <g transform="translate(78, 138)">
+      <rect x="0" y="0" width="12" height="12" rx="2.5" fill="#EEECE7" />
+      <rect x="16" y="0" width="12" height="12" rx="2.5" fill="#F3E5C2" />
+      <rect x="32" y="0" width="12" height="12" rx="2.5" fill="#EEECE7" />
+      <rect x="48" y="0" width="12" height="12" rx="2.5" fill="#E9C373" />
+      <rect x="64" y="0" width="12" height="12" rx="2.5" fill="#CC9230" />
+      <rect x="80" y="0" width="12" height="12" rx="2.5" fill="#8B5A13" />
+      <rect x="96" y="0" width="12" height="12" rx="2.5" fill="#BA7F23" />
+      <rect x="112" y="0" width="12" height="12" rx="2.5" fill="#EEECE7" />
+      <rect x="128" y="0" width="12" height="12" rx="2.5" fill="#DAA342" />
+      <rect x="144" y="0" width="12" height="12" rx="2.5" fill="#A36C1A" />
+      <rect x="160" y="0" width="12" height="12" rx="2.5" fill="#70460D" />
+      <rect x="176" y="0" width="12" height="12" rx="2.5" fill="#EDCF8D" />
+      <rect x="0" y="16" width="12" height="12" rx="2.5" fill="#F0DBA8" />
+      <rect x="16" y="16" width="12" height="12" rx="2.5" fill="#EEECE7" />
+      <rect x="32" y="16" width="12" height="12" rx="2.5" fill="#E3B45A" />
+      <rect x="48" y="16" width="12" height="12" rx="2.5" fill="#BA7F23" />
+      <rect x="64" y="16" width="12" height="12" rx="2.5" fill="#70460D" />
+      <rect x="80" y="16" width="12" height="12" rx="2.5" fill="#DAA342" />
+      <rect x="96" y="16" width="12" height="12" rx="2.5" fill="#EEECE7" />
+      <rect x="112" y="16" width="12" height="12" rx="2.5" fill="#E9C373" />
+      <rect x="128" y="16" width="12" height="12" rx="2.5" fill="#8B5A13" />
+      <rect x="144" y="16" width="12" height="12" rx="2.5" fill="#CC9230" />
+      <rect x="160" y="16" width="12" height="12" rx="2.5" fill="#F3E5C2" />
+      <rect x="176" y="16" width="12" height="12" rx="2.5" fill="#8B5A13" stroke="#2C2C2A" stroke-width="1.2" />
+      <!-- Dedicated Light Honey Moon + Espresso Ink -->
+      <circle cx="294" cy="14" r="17" fill="#F1CC82" stroke="rgba(118,84,46,0.24)" stroke-width="1" />
+      <circle cx="288.5" cy="12" r="1.6" fill="#433A30" />
+      <circle cx="299.5" cy="12" r="1.6" fill="#433A30" />
+      <path d="M291.2 15.8 Q294 18.6 296.8 15.8" stroke="#433A30" stroke-width="1.7" stroke-linecap="round" />
+    </g>
+
+    <!-- Primary Monochrome CTA + Hairline -->
+    <rect x="78" y="186" width="88" height="28" rx="7" fill="#2C2C2A" />
+    <text x="98" y="203.5" fill="#FFFFFF" font-family="ui-sans-serif, sans-serif" font-size="10.5" font-weight="600">Primary CTA</text>
+    <rect x="174" y="186" width="82" height="28" rx="7" fill="#FFFFFF" stroke="rgba(44,44,42,0.12)" />
+    <text x="197" y="203.5" fill="#76736E" font-family="ui-sans-serif, sans-serif" font-size="10.5">Secondary</text>
+
+    <!-- Palette Swatch Strip -->
+    <g transform="translate(78, 236)" font-family="ui-monospace, Consolas, monospace" font-size="9.5">
+      <rect x="0" y="0" width="58" height="24" rx="6" fill="#F9F8F6" stroke="rgba(44,44,42,0.14)" />
+      <text x="8" y="15.5" fill="#76736E">#F9F8F6</text>
+      <rect x="66" y="0" width="58" height="24" rx="6" fill="#FDFCFA" stroke="rgba(44,44,42,0.14)" />
+      <text x="74" y="15.5" fill="#76736E">#FDFCFA</text>
+      <rect x="132" y="0" width="58" height="24" rx="6" fill="#EFECE7" stroke="rgba(44,44,42,0.10)" />
+      <text x="140" y="15.5" fill="#2C2C2A">#EFECE7</text>
+      <rect x="198" y="0" width="58" height="24" rx="6" fill="#C68E2D" />
+      <text x="206" y="15.5" fill="#FFFFFF" font-weight="600">#C68E2D</text>
+      <rect x="264" y="0" width="60" height="24" rx="6" fill="#2C2C2A" />
+      <text x="273" y="15.5" fill="#FFFFFF" font-weight="600">#2C2C2A</text>
+    </g>
+  </g>
+</svg>
